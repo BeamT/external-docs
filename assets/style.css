@@ -621,3 +621,6 @@ main .kit-img img, main .kit-img img[src$=".png"] { border: 0; border-radius: 0;
 .doc[data-guide-product="both"] .next-for { display: none; }
 .doc[data-guide-product="both"][data-product="restaurant"] .next-for[data-next-for="restaurant"],
 .doc[data-guide-product="both"][data-product="home"] .next-for[data-next-for="home"] { display: block; }
+
+/* A Guide with two versions is redirecting to ask for the Product; show nothing meanwhile. */
+.doc[data-asking] { visibility: hidden; }

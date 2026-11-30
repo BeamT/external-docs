@@ -32,7 +32,8 @@
       try { localStorage.setItem(KEY, v); } catch (e) {}
       try { document.cookie = KEY + '=' + v + '; path=/; max-age=31536000; SameSite=Lax'; } catch (e) {}
     }
-    // ?product= is for the landing page only; opening a Guide never changes the choice.
+    // ?product= on the landing page sets the choice. On a Guide only assets/product.js reads it,
+    // and only for a Guide with two versions; any other Guide never changes the choice.
     var q = document.body.hasAttribute('data-landing-page') ? new URLSearchParams(window.location.search).get('product') : null;
     if (ok[q]) write(q);
     return { get: read, set: write };
@@ -75,7 +76,7 @@
   {%- if site.product_choice %}
   <script>
   // Underline the Product tab: a Guide's own Product, else the saved choice
-  // (also for a Guide tagged both). Opening a Guide never changes the choice.
+  // (also for a Guide tagged both). Opening a Guide changes the choice only through an explicit ?product= on a Guide with two versions (assets/product.js).
   window.FocalProduct.paint = function () {
     var own = document.body.getAttribute('data-page-product');
     var shown = (own === 'home' || own === 'restaurant') ? own : window.FocalProduct.get();

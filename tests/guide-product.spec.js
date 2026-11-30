@@ -69,6 +69,7 @@ Restaurant intro.
 let servers = [];
 let on;
 let off;
+let homeOnly;
 let tmp;
 
 function build(source, dest, extraConfig) {
@@ -93,6 +94,8 @@ test.beforeAll(async () => {
   fs.writeFileSync(path.join(src, 'on.yml'), 'home_enabled: true\n');
   build(src, path.join(tmp, 'on'), ['on.yml']);
   build(src, path.join(tmp, 'off'), ['tests/product-off.yml']);
+  fs.writeFileSync(path.join(src, 'homeonly.yml'), 'home_enabled: true\nproduct_choice: false\n');
+  build(src, path.join(tmp, 'homeonly'), ['homeonly.yml']);
 
   servers = [];
   const serve = async (root) => {
@@ -109,6 +112,7 @@ test.beforeAll(async () => {
   };
   on = await serve(path.join(tmp, 'on'));
   off = await serve(path.join(tmp, 'off'));
+  homeOnly = await serve(path.join(tmp, 'homeonly'));
 });
 
 test.afterAll(async () => {
@@ -118,6 +122,15 @@ test.afterAll(async () => {
 
 test.setTimeout(120000);
 
+// A Guide with two versions asks for the Product when none is saved. Most tests below are about
+// something else, so they start with Restaurant saved (and keep any choice the test makes itself);
+// the cold-arrival tests at the end use a fresh browser context instead.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript((k) => {
+    try { if (!localStorage.getItem(k)) localStorage.setItem(k, 'restaurant'); } catch (e) {}
+  }, KEY);
+});
+
 test('a Guide tagged both says which Product it shows and offers the other', async ({ page }) => {
   await page.goto(`${on}/fixture-both-guide/`);
   const line = page.locator('.product-line');
@@ -125,7 +138,7 @@ test('a Guide tagged both says which Product it shows and offers the other', asy
   await expect(line.getByRole('link', { name: 'View for Homes instead' })).toBeVisible();
   await expect(line.getByRole('link', { name: 'View for Restaurants instead' })).toBeHidden();
   await page.evaluate((k) => localStorage.setItem(k, 'home'), KEY);
-  await page.reload();
+  await page.goto(`${on}/fixture-both-guide/`);
   await expect(line).toContainText('For Homes.');
   await expect(line.getByRole('link', { name: 'View for Restaurants instead' })).toBeVisible();
 });
@@ -150,7 +163,7 @@ test('conditional content follows the Guide page Product', async ({ page }) => {
   await expect(page.getByText('Hub text for restaurants.')).toBeVisible();
   await expect(page.getByText('App text for homes.')).toBeHidden();
   await page.evaluate((k) => localStorage.setItem(k, 'home'), KEY);
-  await page.reload();
+  await page.goto(`${on}/fixture-both-guide/`);
   await expect(page.getByText('Hub text for restaurants.')).toBeHidden();
   await expect(page.getByText('App text for homes.')).toBeVisible();
 });
@@ -251,7 +264,7 @@ test('with Home saved, Next on a Guide tagged both follows the Home Install orde
   expect(path).not.toContain('register-assign-heaters');
 });
 
-test('a Guide tagged both falls back to Restaurant when nothing is saved', async ({ page }) => {
+test('a Guide tagged both uses Restaurant Next when Restaurant is saved', async ({ page }) => {
   expect(await nextOf(page, on, 'install-heaters')).toBe('register-assign-heaters');
 });
 
@@ -265,4 +278,108 @@ test('the Restaurant print packet follows the Restaurant Install order', async (
   const titles = await page.locator('.packet-guide h1').allTextContents();
   expect(titles).toEqual(['Safety & Clearances', 'Install Hub', 'Install Rails', 'Install Heaters',
     'Assign Heaters', 'Troubleshooting']);
+});
+
+// Product in the URL, and asking when it is unknown (two-version Guides only).
+const cold = async (browser) => (await browser.newContext()).newPage();
+
+test('?product=home on a Guide tagged both shows Home, saves it and keeps it in the address bar', async ({ browser }) => {
+  const page = await cold(browser);
+  await page.goto(`${on}/fixture-both-guide/?product=home`);
+  await expect(page.getByText('App text for homes.')).toBeVisible();
+  await expect(page.getByText('Hub text for restaurants.')).toBeHidden();
+  expect(await page.evaluate((k) => localStorage.getItem(k), KEY)).toBe('home');
+  await expect(page).toHaveURL(/\/fixture-both-guide\/\?product=home$/);
+});
+
+test('a saved Product appears in the address bar of a Guide tagged both, and flipping updates it', async ({ page }) => {
+  await page.goto(`${on}/fixture-both-guide/`);
+  await expect(page).toHaveURL(/\?product=restaurant$/);
+  await page.getByRole('link', { name: 'View for Homes instead' }).click();
+  await expect(page).toHaveURL(/\?product=home$/);
+});
+
+test('?product= beats an older saved choice', async ({ page }) => {
+  await page.goto(`${on}/fixture-both-guide/?product=home`);
+  await expect(page.getByText('App text for homes.')).toBeVisible();
+  expect(await page.evaluate((k) => localStorage.getItem(k), KEY)).toBe('home');
+});
+
+test('a cold arrival on a Guide tagged both asks on the landing page, then returns with the choice', async ({ browser }) => {
+  const page = await cold(browser);
+  await page.goto(`${on}/fixture-both-guide/`);
+  await expect(page.getByRole('heading', { name: 'Select your product' })).toBeVisible();
+  await page.locator('#choose .choice[data-product="home"]').click();
+  await expect(page).toHaveURL(/\/fixture-both-guide\/\?product=home$/);
+  await expect(page.getByText('App text for homes.')).toBeVisible();
+});
+
+test('a cold arrival on a Guide with an equivalent lands on the Guide for the chosen Product', async ({ browser }) => {
+  const page = await cold(browser);
+  await page.goto(`${on}/fixture-home-guide/`);
+  await expect(page.getByRole('heading', { name: 'Select your product' })).toBeVisible();
+  await page.locator('#choose .choice[data-product="restaurant"]').click();
+  await expect(page).toHaveURL(/\/fixture-both-guide\/\?product=restaurant$/);
+  const page2 = await cold(browser);
+  await page2.goto(`${on}/fixture-home-guide/`);
+  await page2.locator('#choose .choice[data-product="home"]').click();
+  await expect(page2).toHaveURL(/\/fixture-home-guide\/\?product=home$/);
+});
+
+test('?product=restaurant on a Home Guide goes to its equivalent', async ({ browser }) => {
+  const page = await cold(browser);
+  await page.goto(`${on}/fixture-home-guide/?product=restaurant`);
+  await expect(page).toHaveURL(/\/fixture-both-guide\/\?product=restaurant$/);
+});
+
+test('a Guide with one version never asks', async ({ browser }) => {
+  const page = await cold(browser);
+  await page.goto(`${on}/fixture-restaurant-guide/`);
+  await expect(page.locator('.product-line')).toContainText('For Restaurants.');
+  await expect(page).toHaveURL(/\/fixture-restaurant-guide\/$/);
+});
+
+test('?return= only accepts a Guide path on this site', async ({ browser }) => {
+  const page = await cold(browser);
+  for (const bad of ['//evil.example/', 'http://evil.example/', '/nope/']) {
+    await page.goto(`${on}/?return=${encodeURIComponent(bad)}`);
+    await expect(page.locator('#choose .choice[data-product="home"]')).toHaveAttribute('href', /\/\?product=home$/);
+  }
+});
+
+test('with the setting off a Guide never asks', async ({ browser }) => {
+  const page = await cold(browser);
+  await page.goto(`${off}/fixture-both-guide/`);
+  await expect(page).toHaveURL(/\/fixture-both-guide\/$/);
+});
+
+test('the #anchor and other parameters survive the ask and the address-bar update', async ({ browser }) => {
+  const page = await cold(browser);
+  await page.goto(`${on}/fixture-both-guide/#hub-section`);
+  await page.locator('#choose .choice[data-product="home"]').click();
+  await expect(page).toHaveURL(/\/fixture-both-guide\/\?product=home#hub-section$/);
+  await page.goto(`${on}/fixture-both-guide/?utm=x&product=restaurant#hub-section`);
+  await expect(page).toHaveURL(/\?utm=x&product=restaurant#hub-section$/);
+});
+
+test('with storage and cookies blocked it asks, returns, and does not loop', async ({ browser }) => {
+  const ctx = await browser.newContext();
+  await ctx.addInitScript(() => {
+    Storage.prototype.getItem = () => { throw new Error('blocked'); };
+    Storage.prototype.setItem = () => { throw new Error('blocked'); };
+    Object.defineProperty(document, 'cookie', { get: () => '', set: () => {} });
+  });
+  const page = await ctx.newPage();
+  await page.goto(`${on}/fixture-both-guide/`);
+  await page.locator('#choose .choice[data-product="home"]').click();
+  await expect(page).toHaveURL(/\/fixture-both-guide\/\?product=home$/);
+  await expect(page.getByText('App text for homes.')).toBeVisible();
+});
+
+test('with Product choice off but Home on, ?product= is ignored on a Guide', async ({ browser }) => {
+  const page = await cold(browser);
+  await page.goto(`${homeOnly}/fixture-both-guide/?product=home`);
+  await expect(page.getByText('Hub text for restaurants.')).toBeVisible();
+  await expect(page).toHaveURL(/\?product=home$/); // left as typed, not rewritten or saved
+  expect(await page.evaluate((k) => localStorage.getItem(k), KEY)).toBeNull();
 });

@@ -21,6 +21,12 @@ title: null
 </button>
 </section>
 
+{%- comment -%}Guides with two versions (tagged both, or with an equivalent), for "?return=": after the choice, go back to the Guide the reader came for.{%- endcomment -%}
+<script type="application/json" id="return-guides">{ {%- assign first = true -%}
+{%- for g in site.guides -%}{%- assign gp = g.product | default: "restaurant" -%}
+{%- if gp == "both" or g.equivalent -%}{%- unless first -%},{%- endunless -%}{%- assign first = false -%}"{{ g.url }}":{"own":"{{ gp }}","twin":{% if g.equivalent %}"{{ g.equivalent }}"{% else %}null{% endif %}}{%- endif -%}
+{%- endfor -%} }</script>
+
 <div id="product-view" hidden>
 <section class="hero">
   <h1 id="product-name">Focal for Restaurants</h1>
@@ -122,6 +128,22 @@ title: null
     home: { name: 'Focal for Homes', subtitle: 'Install, operate and service your Focal system.' }
   };
   var product = 'restaurant';
+
+  // ?return=/guide/ (sent by a Guide that needs the Product): the choice links go straight back to
+  // that Guide, or to its twin for the other Product, with ?product= so the Guide saves the choice.
+  if (CHOICE) {
+    var ret = new URLSearchParams(window.location.search).get('return');
+    var info = null;
+    try { info = JSON.parse(document.getElementById('return-guides').textContent)[ret]; } catch (e) {}
+    if (info && /^\/[\w\-\/.]*$/.test(ret) && ret.indexOf('//') === -1) {
+      document.querySelectorAll('#choose .choice').forEach(function (a) {
+        var p = a.dataset.product;
+        var dest = info.twin && p !== info.own ? info.twin : ret;
+        var h = new URLSearchParams(window.location.search).get('h');
+        a.href = '{{ site.baseurl }}' + dest + '?product=' + p + (h && /^#[\w\-]*$/.test(h) ? h : '');
+      });
+    }
+  }
   if (CHOICE) {
     document.body.setAttribute('data-landing', '');
     product = window.FocalProduct.get();

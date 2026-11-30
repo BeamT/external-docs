@@ -79,9 +79,17 @@ test.describe('setting on', () => {
     expect(await titles(page)).toEqual(home);
   });
 
-  test('?product= on a Guide does not change the saved choice', async ({ page }) => {
+  test('?product= on a Guide with two versions saves the choice and goes to the right one', async ({ page }) => {
     await page.goto(on.url + '/?product=restaurant');
     await page.goto(on.url + '/rail-installation/?product=home');
+    await expect(page).toHaveURL(/\/home-install-rails\/\?product=home$/);
+    await page.goto(on.url + '/');
+    await expect(page.getByRole('heading', { name: 'Focal for Homes', exact: true })).toBeVisible();
+  });
+
+  test('?product= on a Guide with one version changes nothing', async ({ page }) => {
+    await page.goto(on.url + '/?product=restaurant');
+    await page.goto(on.url + '/troubleshooting/?product=home');
     await page.goto(on.url + '/');
     await expect(page.getByRole('heading', { name: 'Focal for Restaurants', exact: true })).toBeVisible();
   });
@@ -105,7 +113,7 @@ test.describe('setting on', () => {
     await expect(page.getByRole('heading', { name: 'Focal for Homes', exact: true })).toBeVisible();
   });
 
-  test('opening a Guide never changes the choice; both-tagged Guide shows the saved choice', async ({ page }) => {
+  test('opening a Guide without ?product= never changes the choice; both-tagged Guide shows the saved choice', async ({ page }) => {
     await page.goto(on.url + '/?product=home');
     await page.goto(on.url + '/troubleshooting/'); // Restaurant-only Guide
     await expect(page.locator('.product-tab[data-product="restaurant"]')).toHaveAttribute('aria-current', 'page');
