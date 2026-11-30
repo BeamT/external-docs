@@ -63,7 +63,7 @@ The "Next" link at the end of a guide and the Restaurant print packet read
 `install_order` (`_includes/nextguide.html`, `print-installer.html`). "Next"
 considers only guides visible to the page's Product and follows that Product's
 Install order; on a guide tagged `both` it shows the link for the saved Product
-choice, Restaurant when none. A guide with `next_chain: false` is skipped.
+choice (or `?product=`); with neither, the reader is asked first. A guide with `next_chain: false` is skipped.
 Troubleshooting carries `install_order: {restaurant: 65}` so the Restaurant
 path still ends there. `stage` and `operate_order` are data only for now:
 the search index still reads `audience` and `audience_order` until the
@@ -85,7 +85,23 @@ turns it on. Off, the site is Restaurant only: no Home tab, no first-visit
 choice, and `?product=` is ignored. On, the top bar shows **Restaurant · Home**
 tabs and a search icon, the landing page asks "Select your product" on a
 first visit, and the choice is saved in the browser (`?product=home` or
-`?product=restaurant` sets it; opening a Guide never changes it).
+`?product=restaurant` sets it, on the landing page or on a Guide with two versions).
+
+A Guide with **two versions** (tagged `both`, or with `equivalent:` set) needs the
+reader's Product, and `assets/product.js` finds it in this order:
+
+1. `?product=` in the link. It wins, and it is saved. On a `both` Guide it picks
+   the content; on a single-Product Guide for the other Product it goes to the
+   `equivalent:` Guide. Link the right version with
+   `/safety-and-clearances/?product=home` (the Focal Home app can do the same).
+2. The saved choice. On a `both` Guide the address bar then shows
+   `?product=<choice>`, so a copied URL carries it.
+3. Nothing: the reader is sent to the landing page (`/?return=/guide/`), picks a
+   Product, and comes back to that Guide (or its twin) with `?product=` set.
+   Never Restaurant by default.
+
+Guides with one version never ask and ignore `?product=`. With the setting off
+none of this runs.
 
 `tests/product-choice.spec.js` covers both settings. Build the site twice
 before running it:
@@ -107,15 +123,16 @@ Markdown renders inside it, and put the block under the section's heading:
 
 - `for` is `restaurant` or `home`. On screen the block shows only when it matches
   the Guide page's Product: the Guide's own Product, or for a guide tagged
-  `both`, the saved choice (`focal-product` in `localStorage`, see `assets/product.js`), else Restaurant.
+  `both`, the Product in `?product=`, else the saved choice (`focal-product`, see `assets/product.js`); with neither, the reader is asked first.
   Print shows the same Product as the screen.
 - The search index marks a section holding a block with `only` (`restaurant` or
   `home`), so Product-scoped search can skip it.
 - Each guide header gets one line: "For Restaurants. View for Homes instead".
   On a guide tagged `both` the link flips the page in place; on a single-Product
   guide it goes to the other Product's version, set with `equivalent: /other-guide/`
-  in front matter (no link without it). Opening a guide only reads the saved
-  choice; clicking the link saves it. `assets/product.js` holds the read and write.
+  in front matter (no link without it). Clicking the link saves the choice, and
+  on a `both` guide updates `?product=` in the address bar.
+  `assets/product.js` holds the read and write.
   The line does not print.
 - All of this stays hidden until
   `home_enabled: true` in `_config.yml`. Until then the site is Restaurant only.
