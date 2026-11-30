@@ -108,7 +108,7 @@ Markdown renders inside it, and put the block under the section's heading:
 - `for` is `restaurant` or `home`. On screen the block shows only when it matches
   the Guide page's Product: the Guide's own Product, or for a guide tagged
   `both`, the saved choice (`focal-product` in `localStorage`, see `assets/product.js`), else Restaurant.
-  In print both Products' blocks show, each with its label.
+  Print shows the same Product as the screen.
 - The search index marks a section holding a block with `only` (`restaurant` or
   `home`), so Product-scoped search can skip it.
 - Each guide header gets one line: "For Restaurants. View for Homes instead".

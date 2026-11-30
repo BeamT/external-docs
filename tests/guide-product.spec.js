@@ -155,14 +155,14 @@ test('conditional content follows the Guide page Product', async ({ page }) => {
   await expect(page.getByText('App text for homes.')).toBeVisible();
 });
 
-test('print shows both Products with labels', async ({ page }) => {
+test('print shows only the current Product, unlabeled', async ({ page }) => {
   await page.goto(`${on}/fixture-both-guide/`);
   await page.emulateMedia({ media: 'print' });
   await expect(page.getByText('Hub text for restaurants.')).toBeVisible();
-  await expect(page.getByText('App text for homes.')).toBeVisible();
+  await expect(page.getByText('App text for homes.')).toBeHidden();
   const labels = await page.locator('.product-block').evaluateAll((els) =>
     els.map((e) => getComputedStyle(e, '::before').content));
-  expect(labels).toEqual(['"Restaurant"', '"Home"']);
+  expect(labels.every((c) => c === 'none' || c === 'normal')).toBe(true);
 });
 
 test('opening a Home Guide with Restaurant saved leaves the saved choice unchanged', async ({ page }) => {

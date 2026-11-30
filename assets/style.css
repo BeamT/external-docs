@@ -207,13 +207,10 @@ a { color: inherit; }
 .warn p { margin: 0; font-size: 15px; }
 .warn p strong { color: var(--warn); }
 
-/* Product-only content (_includes/productonly.html). Screen shows the Guide page's Product. */
+/* Product-only content (_includes/productonly.html). Screen and print show only the Guide page's Product. */
 .product-block { margin: 18px 0; }
-.doc[data-home="on"] .product-block { border-left: 3px solid var(--line); padding: 2px 0 2px 14px; }
 .product-block > :first-child { margin-top: 0; }
 .product-block > :last-child { margin-bottom: 0; }
-.product-block::before { content: attr(data-label); display: none; margin-bottom: 4px; color: var(--ink-soft); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
-.doc[data-home="on"][data-guide-product="both"] .product-block::before { display: block; }
 .doc[data-product="restaurant"] .product-block[data-product-only="home"],
 .doc[data-product="home"] .product-block[data-product-only="restaurant"] { display: none; }
 .product-line { margin: 0 0 8px; color: var(--ink-soft); font-size: 15px; }
@@ -312,9 +309,6 @@ main :is(.step-grid, .step-row) .step-figure img[src$=".png"] { width: 100%; }
   .doc { padding: 0; }
   .guide-row { break-inside: avoid; }
   .step, .dodont, .warn, .diagram, .checklist li, .product-block { break-inside: avoid; }
-  /* Both Products print, each with its label. */
-  .doc[data-home="on"] .product-block { display: block !important; }
-  .doc[data-home="on"] .product-block::before { display: block !important; color: #000; }
   .doc-body h2 { break-after: avoid; }
   a { text-decoration: none; color: #000; }
   .diagram, .step-figure, .guide-row { border-color: #ccc; }
