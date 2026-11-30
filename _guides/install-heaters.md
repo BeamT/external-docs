@@ -2,10 +2,11 @@
 title: Install Heaters
 audience: [installer]
 audience_order: {installer: 50}
-product: both
+product: restaurant
 stage: [install]
-install_order: {restaurant: 50, home: 50}
+install_order: {restaurant: 50}
 order: 40
+equivalent: /home-install-heaters/
 summary: Install heaters onto the Rail.
 version: "1.6"
 updated: "2026-11-16"

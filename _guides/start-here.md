@@ -8,6 +8,7 @@ install_order: {restaurant: 5}
 order: 5
 summary: Pre-job checklist and the full install sequence at a glance.
 lead: true
+equivalent: /home-start-here/
 version: "1.9"
 updated: "2026-11-17"
 ---
