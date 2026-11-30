@@ -198,7 +198,7 @@ test.describe('on a Guide page', () => {
     await expect(scope(page)).toContainText('Searching Restaurant guides');
   });
   test('a Guide tagged both with nothing saved searches everything', async ({ page }) => {
-    await search(page, 'rail', { at: '/rail-installation/' });
+    await search(page, 'rail', { at: '/safety-and-clearances/' });
     await expect(scope(page)).toHaveText('Searching all guides');
   });
 });

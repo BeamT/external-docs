@@ -246,7 +246,7 @@ test('with Home saved, Next on a Guide tagged both follows the Home Install orde
   await page.goto(`${on}/safety-and-clearances/`);
   await page.evaluate((k) => localStorage.setItem(k, 'home'), KEY);
   const path = await follow(page, on, 'safety-and-clearances');
-  expect(path).toEqual(['safety-and-clearances', 'rail-installation', 'install-heaters']);
+  expect(path).toEqual(['safety-and-clearances', 'home-install-rails', 'home-install-heaters']);
   expect(path).not.toContain('install-hub');
   expect(path).not.toContain('register-assign-heaters');
 });
