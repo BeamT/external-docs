@@ -79,8 +79,8 @@ test.describe('rule 2 and 3: a Product chosen', () => {
     await expect(scope(page)).toContainText('Searching Home guides');
     const before = await urls(page);
     expect(before.length).toBeGreaterThan(0);
-    // Home results are only Guides tagged both.
-    for (const u of before) expect(u).toMatch(/rail-installation|safety-and-clearances|electrical-power|install-heaters|maintenance|warranty/);
+    // Home results are only Guides tagged both or home.
+    for (const u of before) expect(u).toMatch(/home-start-here|home-install-rails|home-install-heaters|safety-and-clearances|electrical-power|maintenance|warranty/);
     await expect(page.locator('#search-results .search-hit-tag')).toHaveCount(0);
     const line = more(page);
     await expect(line).toHaveText(/^\d+ more in Restaurant guides ›$/);

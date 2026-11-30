@@ -2,10 +2,11 @@
 title: Install Rails
 audience: [installer]
 audience_order: {installer: 40}
-product: both
+product: restaurant
 stage: [install]
-install_order: {restaurant: 40, home: 40}
+install_order: {restaurant: 40}
 order: 30
+equivalent: /home-install-rails/
 summary: Mount the Rails and power them on.
 version: "2.0"
 updated: "2026-11-23"
