@@ -32,9 +32,13 @@ bundle check >/dev/null 2>&1 || bundle install
 port=4000
 while (echo >"/dev/tcp/127.0.0.1/$port") 2>/dev/null; do port=$((port + 1)); done
 
+# Livereload has its own port (default 35729); other worktrees' servers may hold it.
+lr=35729
+while (echo >"/dev/tcp/127.0.0.1/$lr") 2>/dev/null; do lr=$((lr + 1)); done
+
 log="$(mktemp -t jekyll-preview.XXXXXX)"
 # --baseurl "" is required: _config.yml sets baseurl "/", which breaks asset paths locally.
-nohup bundle exec jekyll serve --baseurl "" --port "$port" --livereload >"$log" 2>&1 &
+nohup bundle exec jekyll serve --baseurl "" --port "$port" --livereload --livereload-port "$lr" >"$log" 2>&1 &
 
 for _ in $(seq 1 60); do
   grep -q "Server running" "$log" && { echo "Started: $(url "$port")  (log: $log)"; exit 0; }
