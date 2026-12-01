@@ -212,7 +212,9 @@ a { color: inherit; }
 .product-block > :first-child { margin-top: 0; }
 .product-block > :last-child { margin-bottom: 0; }
 .doc[data-product="restaurant"] .product-block[data-product-only="home"],
-.doc[data-product="home"] .product-block[data-product-only="restaurant"] { display: none; }
+.doc[data-product="home"] .product-block[data-product-only="restaurant"],
+.doc[data-product="restaurant"] :is(h2, h3):has(+ .product-block[data-product-only="home"]),
+.doc[data-product="home"] :is(h2, h3):has(+ .product-block[data-product-only="restaurant"]) { display: none; }
 .product-line { margin: 0 0 8px; color: var(--ink-soft); font-size: 15px; }
 .product-line a { color: var(--focal-ink); }
 .doc[data-guide-product="both"] .product-line [data-for], .doc[data-guide-product="both"] .product-switch { display: none; }
