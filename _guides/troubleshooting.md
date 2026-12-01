@@ -7,8 +7,8 @@ stage: [service]
 install_order: {restaurant: 65}
 order: 80
 summary: Get help with issues.
-version: "1.6"
-updated: "2026-10-15"
+version: "1.7"
+updated: "2026-12-01"
 ---
 
 ## On this page
@@ -33,7 +33,7 @@ Covers offline, app, or QR code control. First give the pull string a short pull
 
 ### No power or lights
 
-Re-seat the heater first (pull the string down, slide it off and back on). If other heaters on the same Rail are also dark, check the Rail switch (on the cord-exit end, underneath the Rail) and the breaker, then test the outlet on a known-good circuit. If Focal sends a replacement heater, see [Replace Heaters]({{ site.baseurl }}/replace-heaters/).
+Re-seat the heater first (give the string a long pull, slide the heater off the Rail, then slide it back on until it locks). If other heaters on the same Rail are also dark, check the Rail switch (on the cord-exit end, underneath the Rail) and the breaker, then test the outlet on a known-good circuit. If Focal sends a replacement heater, see [Replace Heaters]({{ site.baseurl }}/replace-heaters/).
 
 {% include video.html id="no-power-video" src="no-power-lights.mp4" poster="no-power-lights-poster.jpg" qr="no-power-lights-qr.svg" caption="Checking power at the Rail" %}
 
@@ -45,7 +45,7 @@ Confirm it has power and isn't in Schedule Mode (see above), then try a short pu
 
 ### Heater is hard to move
 
-Pull the string all the way down before sliding it; a partial pull won't release it.
+Give the string a long pull before sliding the heater along the Rail; a short pull won't release it.
 
 ### Heater is physically damaged
 

@@ -7,8 +7,8 @@ stage: [install]
 install_order: {restaurant: 10, home: 10}
 order: 10
 summary: Required clearances and safety guidelines for every install.
-version: "1.6"
-updated: "2026-11-25"
+version: "1.7"
+updated: "2026-12-01"
 ---
 
 ## On this page
@@ -51,7 +51,7 @@ Focal heaters are for covered outdoor areas only, protected from direct rain, wa
 - Do not use a power strip. Plug into an outdoor outlet, or into an extension cord rated 12 AWG or heavier and rated for 20A if the Rail's cable can't reach.
 - Do not run the cord under flooring, decking, or coverings where it can be pinched or damaged.
 - Outdoors, always use a weather-protected outlet with an in-use weatherproof cover.
-- Unplug the heater before relocating it, or before any cleaning or maintenance, or when not in use long-term.
+- Before relocating a heater, or before any cleaning or maintenance, unplug the Rail or turn off its switch. Unplug the Rail when it's not in use long-term.
 
 ## Minimum clearances
 

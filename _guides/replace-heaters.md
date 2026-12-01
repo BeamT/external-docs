@@ -6,8 +6,8 @@ product: restaurant
 stage: [service]
 order: 70
 summary: Swap one or more failed heaters on a Rail and assign the new heaters to their slots.
-version: "1.3"
-updated: "2026-11-16"
+version: "1.4"
+updated: "2026-12-01"
 ---
 
 ## On this page
@@ -56,7 +56,7 @@ Watch the full video once before you start. Refer to the step-by-step written in
 
 {% include step.html number="1" title="Remove the bumper" body="Slide the bumper off the opening end of the Rail." diagram="duo-03-remove-bumper.png" %}
 
-{% include step.html number="2" title="Slide off heaters until the failed ones are out" body="Pull each heater's string down firmly and slide it off, then the spacer behind it. Keep going until the failed heater farthest from the opening end is off. Lay everything out in the order it came off, and set the failed heaters aside to return to Focal." diagram="duo-04-remove-heater.png" %}
+{% include step.html number="2" title="Slide off heaters until the failed ones are out" body="Give each heater's string a long pull and slide the heater off the Rail, then the spacer behind it. Keep going until the failed heater farthest from the opening end is off. Lay everything out in the order it came off, and set the failed heaters aside to return to Focal." diagram="duo-04-remove-heater.png" %}
 
 ## Install the new heaters
 
@@ -68,7 +68,7 @@ Work slot by slot, from the farthest slot toward the opening end. For a slot get
 
 {% include step.html number="3" title="Confirm the lug is down" body="The lug (the round power connector on top of the riser) must be down for the heater to slide onto the Rail. A new heater ships with a small plastic clip holding the lug down. It slides off by itself as the heater goes onto the Rail. If there's no clip and the lug is up, pull the pull string down until the lug drops." diagram="duo-05-lug-down.png" %}
 
-{% include step.html number="4" title="Slide on and move to a failed heater's slot" body="Slide the heater onto the Rail and remove the rest of the packaging. Pull the string down firmly to release the heater, slide it to the slot a failed heater came out of, and let go. It locks in and its LEDs light. If another heater goes on after this one, slide a spacer on next." diagram="duo-06-inserted.png" %}
+{% include step.html number="4" title="Slide on and move to a failed heater's slot" body="Slide the heater onto the Rail and remove the rest of the packaging. Give the string a long pull to release the heater, slide it along the Rail to the slot a failed heater came out of, and let go. It locks in and its LEDs light. If another heater goes on after this one, slide a spacer on next." diagram="duo-06-inserted.png" %}
 
 {% include step.html number="5" title="Put the heaters you are keeping back the way they were" body="When you reach a slot whose heater you are keeping, slide that heater back on, in the same order it came off. If another heater goes on after it, slide a spacer on next. Since they return to the same slots, their assignments stay correct. Only the new heaters need assigning." %}
 

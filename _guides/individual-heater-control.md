@@ -7,8 +7,8 @@ stage: [operate]
 operate_order: {restaurant: 20}
 order: 15
 summary: Control heaters from the app, with the QR code or its pull string.
-version: "1.0"
-updated: "2026-08-07"
+version: "1.1"
+updated: "2026-12-01"
 ---
 
 Before you use the heaters, read [Safety & Clearances]({{ site.baseurl }}/safety-and-clearances/) for burn hazards and when to stop and call Focal.
@@ -45,21 +45,19 @@ The other three LEDs are white and show the heat level for that side: three lit 
 
 ## At the heater: the pull string
 
-Every heater has a pull string, and it does two different jobs depending on how you pull it. A short tug changes the heat. A hard pull releases the heater so you can slide it on the Rail.
+Every heater has a pull string, and it does two different jobs depending on how you pull it. A short pull changes the heat. A long pull releases the heater so you can slide it along the Rail.
 
 {% include video.html id="pull-string-video" src="pull-string.mp4" poster="pull-string-poster.jpg" qr="pull-string-qr.svg" caption="Using the pull string" %}
 
 ### Change the heat level
 
-Give the string a short tug to step through the heat levels. Starting from off, the first tug jumps straight to Level 3 (HIGH). Each tug after that steps down one level, from 3 to 2 to 1 and then back to off. The three white LEDs update with each tug, so you can see the new level right on the heater.
+A short pull adjusts both spots together: Off → 3 → 2 → 1 → Off. The three white LEDs update with each pull, so you can see the new level right on the heater. To control the two spots individually, use the app instead.
 
-The pull string sets the whole heater, both heating heads, to the same level. To run the two sides at different levels, use the app instead.
-
-This only works inside your open hours. If you tug the string outside those hours, the heat can't be adjusted, and the LEDs flash yellow to tell you it isn't available.
+This only works inside your open hours. If you pull the string outside those hours, the heat can't be adjusted, and the LEDs flash yellow to tell you it isn't available.
 
 ### Slide the heater on the Rail
 
-Give the string a hard pull to release the heater from the Rail. Once it releases, slide it along the Rail to where you want it, then let go of the string and it locks back in place. This is the same motion used when heaters are first installed, so if you're repositioning several at once, the [Install Heaters guide]({{ site.baseurl }}/install-heaters/) walks through it in more detail.
+Give the string a long pull to release the heater from the Rail. Slide the heater along the Rail to where you want it, then let go of the string to lock it back in place. This is the same motion used when heaters are first installed, so if you're repositioning several at once, the [Install Heaters guide]({{ site.baseurl }}/install-heaters/) walks through it in more detail.
 
 ## Guest QR control
 

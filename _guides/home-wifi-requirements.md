@@ -1,10 +1,10 @@
 ---
-title: Home Wi-Fi and app requirements
+title: WiFi and app requirements
 product: home
 stage: [operate]
 operate_order: {home: 30}
 order: 210
-summary: What your Wi-Fi needs for a Focal Duo, and how to fix a weak connection.
+summary: What your WiFi needs for a Focal Duo, and how to fix a weak connection.
 version: "1.0"
 updated: "2026-11-25"
 ---
@@ -24,22 +24,22 @@ Remove this comment once confirmed.
 - [Settings that can block your Duo](#settings-that-can-block-your-duo)
 - [If your connection is weak](#if-your-connection-is-weak)
 - [Our recommended product](#our-recommended-product)
-- [No Wi-Fi?](#no-wi-fi)
+- [No WiFi?](#no-wifi)
 - [Still stuck?](#still-stuck)
 
 ## Requirements
 
-Your Wi-Fi network needs to meet these three requirements:
+Your WiFi network needs to meet these three requirements:
 
 - **2.4 GHz:** The Duo only joins 2.4 GHz networks. Most routers offer 2.4 GHz alongside 5 GHz, often under the same network name.
 - **Internet:** The network must be able to reach the internet.
-- **No sign-in page:** Guest Wi-Fi that asks you to accept terms or enter a code in a browser won't work.
+- **No sign-in page:** Guest WiFi that asks you to accept terms or enter a code in a browser won't work.
 
-{% include warn.html text="Wi-Fi with a sign-in page won't work. Use your main home network instead." %}
+{% include warn.html text="WiFi with a sign-in page won't work. Use your main home network instead." %}
 
 ## Controlling your Duo
 
-Once your Duo is set up, you can control it from the app from anywhere. Your phone doesn't need to be on your Wi-Fi.
+Once your Duo is set up, you can control it from the app from anywhere. Your phone doesn't need to be on your WiFi.
 
 ## Settings that can block your Duo
 
@@ -50,11 +50,11 @@ Most home routers work with no changes. If your Duo can't connect, check your ro
 
 ## If your connection is weak
 
-If your Duo's network doesn't show up during setup, or the app shows it as Offline, the Wi-Fi signal where the Duo hangs is probably too weak. After any change below, try again from the app.
+If your Duo's network doesn't show up during setup, or the app shows it as Offline, the WiFi signal where the Duo hangs is probably too weak. After any change below, try again from the app.
 
 Wherever you put a router, access point or extender:
 
-- Wi-Fi passes through clear glass. Brick, concrete, stone, metal and tinted or energy-efficient (low-E) glass block it. A plain window facing the patio is usually the best path.
+- WiFi passes through clear glass. Brick, concrete, stone, metal and tinted or energy-efficient (low-E) glass block it. A plain window facing the patio is usually the best path.
 - The fewer walls between the device and the Duo, the better.
 
 {% include dodont.html do="Keep it up high and in the open." dont="Put it in a cabinet, or near metal shelving, appliances or a large metal object." %}
@@ -67,15 +67,15 @@ Often a free fix. Move it toward the wall or window facing the Duo. If your rout
 
 ### Option 2: Add an access point
 
-An access point is a second Wi-Fi device, connected to your router by a network cable. Place it indoors by a wall or window facing the patio, or outdoors if you prefer. The Duo has no network port, so the cable runs to the access point, not to the Duo.
+An access point is a second WiFi device, connected to your router by a network cable. Place it indoors by a wall or window facing the patio, or outdoors if you prefer. The Duo has no network port, so the cable runs to the access point, not to the Duo.
 
-- **Already have Wi-Fi equipment, like UniFi or eero:** We recommend adding one more of the same brand, so everything is managed in one app. This isn't required.
+- **Already have WiFi equipment, like UniFi or eero:** We recommend adding one more of the same brand, so everything is managed in one app. This isn't required.
 - **No brand, or not sure:** See [our recommended product](#our-recommended-product).
 - A separate network name, like *Patio-WiFi*, is fine. Pick that network when you set up the Duo.
 
 ### Option 3: Add an extender
 
-An extender repeats your Wi-Fi without a cable. It's the simplest to set up, but the least reliable: it depends on a wireless link and a wall outlet.
+An extender repeats your WiFi without a cable. It's the simplest to set up, but the least reliable: it depends on a wireless link and a wall outlet.
 
 - Plug it in indoors, about halfway between your router and the patio, where the signal is still strong.
 - Make sure it broadcasts on 2.4 GHz.
@@ -89,9 +89,9 @@ If you don't have a preferred brand, we recommend the Netgear EAX15 WiFi 6 Mesh 
 
 Other similar devices work too. Focal doesn't sell or support this product, so for help with it, contact Netgear.
 
-## No Wi-Fi?
+## No WiFi?
 
-The pull string on your Duo works without Wi-Fi, a phone or the internet. If your Wi-Fi is down, you can still get heat.
+The pull string on your Duo works without WiFi, a phone or the internet. If your WiFi is down, you can still get heat.
 
 ## Still stuck?
 
