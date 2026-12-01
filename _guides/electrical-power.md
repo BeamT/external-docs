@@ -18,7 +18,10 @@ updated: "2026-11-25"
 - [Rail configurations](#rail-configurations)
 - [Outlet and circuit by plug type](#outlet-and-circuit-by-plug-type)
 - [Placement and cabling](#placement-and-cabling)
+{% capture toc_hub %}
 - [Hub outlet](#hub-outlet)
+{% endcapture %}
+{% include productonly.html for="restaurant" content=toc_hub %}
 - [Final checks](#final-checks)
 
 ## Overview
