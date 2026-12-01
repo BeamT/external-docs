@@ -26,7 +26,7 @@ Your Focal Home account and its data are removed. Device logs may be kept for di
 
 ## What happens to your Duos
 
-Your Duos are no longer tied to your account and may need to be factory reset before they can be set up on another account.
+Your Duos are no longer tied to your account. Before a Duo can be set up on another account, it may need to be [reset]({{ site.baseurl }}/home-reset-duo/).
 
 ## How long it takes
 

@@ -8,8 +8,8 @@ install_order: {restaurant: 50}
 order: 40
 equivalent: /home-install-heaters/
 summary: Install heaters onto the Rail.
-version: "1.6"
-updated: "2026-11-16"
+version: "1.7"
+updated: "2026-12-01"
 ---
 
 ## On this page
@@ -58,7 +58,7 @@ Watch the full video once before you start. Refer to the step-by-step written in
 
 {% include step.html number="3" title="Confirm the lug is down" body="The lug (the round power connector on top of the riser) must be down for the heater to slide onto the Rail. A new heater ships with a small plastic clip holding the lug down. It slides off by itself as the heater goes onto the Rail. If there's no clip and the lug is up, pull the pull string down until the lug drops." diagram="duo-05-lug-down.png" %}
 
-{% include step.html number="4" title="Slide on and move to the desired slot" body="Any heater can go in any slot. Fill the one farthest from the opening end first. Slide the heater onto the Rail and remove the rest of the packaging. Pull the string down firmly to release the heater, slide it to its slot, and let go. It locks in and its LEDs light." diagram="duo-06-inserted.png" %}
+{% include step.html number="4" title="Slide on and move to the desired slot" body="Any heater can go in any slot. Fill the one farthest from the opening end first. Slide the heater onto the Rail and remove the rest of the packaging. Give the string a long pull to release the heater, slide it along the Rail to its slot, and let go. It locks in and its LEDs light." diagram="duo-06-inserted.png" %}
 
 {% include step.html number="5" title="Insert a spacer and repeat" body="Insert a spacer after the heater. Repeat for each heater, adding spacers between heaters. There should be one spacer in between every pair of heaters." diagram="duo-07-spacer.png" %}
 

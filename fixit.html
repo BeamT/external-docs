@@ -722,7 +722,7 @@ const TREE = {
     question: "What's going on?",
     options: [
       { label: "Heaters offline or not responding", next: 'scope' },
-      { label: "Heater won't slide on the rail", next: 'move_action' },
+      { label: "Heater won't slide on the Rail", next: 'move_action' },
       { label: "Heater is damaged", next: 'damaged_end' },
       { label: "Something else", next: 'end_support_generic' },
     ]
@@ -754,7 +754,7 @@ const TREE = {
   },
 
   pull_string_check_some_app: {
-    instruction: "Pull the string on the affected heater(s) all the way down until the orange and purple LEDs turn off then release it. Wait 30 seconds.",
+    instruction: "Pull the string on the affected heater(s) until the orange and purple LEDs turn off then release it. Wait 30 seconds.",
     question: "Did that resolve the issue?",
     options: [
       { label: "Yes, I'm all set", next: 'end_resolved' },
@@ -804,7 +804,7 @@ const TREE = {
 
   // === NO POWER (A2) ===
   reseat: {
-    instruction: "Re-seat the heater: pull the string all the way down, slide the heater off the slot, let go of the string and slide it back until it locks.",
+    instruction: "Re-seat the heater: give the string a long pull and slide the heater off the slot along the Rail. Let go of the string, then slide the heater back until it locks.",
     question: "Did the orange and purple LEDs come on?",
     options: [
       { label: "Yes, the LEDs came on", next: 'power_restored_control_check' },
@@ -813,7 +813,7 @@ const TREE = {
   },
 
   check_rail: {
-    question: "Look at other heaters on the same rail. Are their orange and purple LEDs on?",
+    question: "Look at other heaters on the same Rail. Are their orange and purple LEDs on?",
     options: [
       { label: "Yes, the others are on", next: 'heat_fallback', fallbackKind: 'rail_isolated' },
       { label: "No, the others are off too", next: 'check_breaker' },
@@ -821,7 +821,7 @@ const TREE = {
   },
 
   check_breaker: {
-    instruction: "Check the rail's power switch and circuit breaker.",
+    instruction: "Check the Rail's power switch and circuit breaker.",
     question: "Did the orange and purple LEDs come back on?",
     options: [
       { label: "Yes, the LEDs came back on", next: 'power_restored_control_check' },
@@ -848,8 +848,8 @@ const TREE = {
 
   // === CAN'T SLIDE ON RAIL ===
   move_action: {
-    instruction: "Pull the string all the way down before trying to slide the heater along the rail. If it's still difficult to slide, use your other hand to grip the middle of the heater for extra leverage.",
-    link: { label: "How to slide a heater on the rail", url: "{{ site.baseurl }}/individual-heater-control/#at-the-heater-the-pull-string" },
+    instruction: "Give the string a long pull before trying to slide the heater along the Rail. If it's still difficult to slide, use your other hand to grip the middle of the heater for extra leverage.",
+    link: { label: "How to slide a heater on the Rail", url: "{{ site.baseurl }}/individual-heater-control/#at-the-heater-the-pull-string" },
     question: "Can you slide it now?",
     options: [
       { label: "Yes, I can slide it", next: 'end_resolved' },
@@ -871,7 +871,7 @@ const TREE = {
   // --- Shared "heat fallback" checkpoint ---
   // Five different single-unit trouble paths (app/QR failed, pull string
   // dead, pull string did something unexpected, schedule-mode ruled out,
-  // one heater isolated on an otherwise-fine rail) all used to ask this
+  // one heater isolated on an otherwise-fine Rail) all used to ask this
   // exact question as five copy-pasted nodes differing only in where they
   // went next. They're unified into one node here; the *caller's* option
   // stamps a `fallbackKind` (see e.g. pull_test above) recording which of
@@ -957,7 +957,7 @@ for (const [key, def] of Object.entries(END_SUPPORT)) {
 const SUMMARIES = {
   start: {
     0: "Heaters offline or not responding.",
-    1: "Heater won't slide on the rail.",
+    1: "Heater won't slide on the Rail.",
     2: "Heater is damaged.",
     3: "Something else is wrong.",
   },
@@ -996,20 +996,20 @@ const SUMMARIES = {
     1: "Re-seating the heater did not restore the LEDs.",
   },
   check_rail: {
-    0: "Other heaters on the same rail are on.",
-    1: "Other heaters on the same rail are also dark.",
+    0: "Other heaters on the same Rail are on.",
+    1: "Other heaters on the same Rail are also dark.",
   },
   check_breaker: {
-    0: "Checking the rail switch and breaker restored the LEDs.",
-    1: "Checking the rail switch and breaker did not restore the LEDs.",
+    0: "Checking the Rail switch and breaker restored the LEDs.",
+    1: "Checking the Rail switch and breaker did not restore the LEDs.",
   },
   test_outlet: {
     0: "The outlet provides power when tested with another device.",
     1: "The outlet does not provide power.",
   },
   move_action: {
-    0: "Full pull down let the heater slide on the rail.",
-    1: "Full pull down did not let the heater slide on the rail.",
+    0: "A long pull let the heater slide on the Rail.",
+    1: "A long pull did not let the heater slide on the Rail.",
   },
   power_restored_control_check: {
     0: "Now that the LEDs are on, the heater can be controlled.",

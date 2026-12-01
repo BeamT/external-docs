@@ -13,7 +13,7 @@ The Product sold to restaurants and other commercial venues. It uses a Focal Hub
 _Avoid_: Commercial, Pro
 
 **Home**:
-The Product sold to homeowners (Focal Home). Each Duo joins the home Wi-Fi directly and is set up and controlled in a mobile app, with no Focal Hub and no waitstaff UI.
+The Product sold to homeowners (Focal Home). Each Duo joins the home WiFi directly and is set up and controlled in a mobile app, with no Focal Hub and no waitstaff UI.
 _Avoid_: Consumer, Duo for Homes
 
 **Stage**:
@@ -21,27 +21,27 @@ Where a Guide sits in the customer's journey, shown as a tab on the landing page
 _Avoid_: Role, audience, phase (reserved for launch phases)
 
 **Install**:
-The Stage for getting heaters mounted, powered and commissioned: electrical, rails, heaters and, for Restaurant, the Hub and assigning.
+The Stage for getting heaters mounted, powered and commissioned: electrical, Rails, heaters and, for Restaurant, the Hub and assigning.
 _Avoid_: Setup (reserved for the Home app flow)
 
 **Operate**:
-The Stage for setting up in the app and controlling heaters day to day.
+The Stage for setting up in the app and controlling heaters day to day, including sliding a Duo along the Rail.
 _Avoid_: Use, control
 
 **Service**:
-The Stage for keeping it running after install: swaps, troubleshooting, maintenance, warranty and changing or moving a Duo.
+The Stage for keeping it running after install: swaps, troubleshooting, maintenance, warranty and resetting a Duo.
 _Avoid_: Support, repair
 
 **Installer**:
-A person mounting the rail and heaters, either a hired professional or the customer doing it themselves. They are done when the rail and heaters have power. Not a navigation label: Stages replace per-reader pills.
+A person mounting the Rail and heaters, either a hired professional or the customer doing it themselves. They are done when the Rail and heaters have power. Not a navigation label: Stages replace per-reader pills.
 _Avoid_: Contractor, technician
 
 **Mount**:
-The way a rail attaches to the structure. Home launches with Overhead only. Freestanding, Wall and Self-mount may follow.
+The way a Rail attaches to the structure. Home launches with Overhead only. Freestanding, Wall and Self-mount may follow.
 _Avoid_: Mounting method, mount type
 
 **Overhead mount**:
-The Mount where the rail hangs from a ceiling or beam on dropdown pipes. At launch it is a section of the Install Rails guide.
+The Mount where the Rail hangs from a ceiling or beam on dropdown pipes. At launch it is a section of the Install Rails guide.
 _Avoid_: Ceiling mount, dropdown mount
 
 **Guide**:
