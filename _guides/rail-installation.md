@@ -66,7 +66,7 @@ Make two choices: a bracket type, then a fastening method. The tools for each ar
 
 ### Bracket type
 
-
+{% include step.html flat="true" captions="<strong>Underside bracket:</strong> for an overhead surface, such as the underside of a beam, joist or ceiling.|<strong>Side bracket:</strong> for a vertical surface, such as the side of a beam, joist or wall." diagram="mount-parallel.png,mount-perpendicular.png" grid="true" nonumber="true" %}
 
 ### Fastening method
 

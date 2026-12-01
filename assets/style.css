@@ -242,7 +242,7 @@ a { color: inherit; }
 .dd p { margin: 0; font-size: 15px; }
 
 .step { display: grid; grid-template-columns: auto 1fr; gap: 14px 16px; align-items: start; padding: 20px 0; border-top: 1px solid var(--line); }
-.step:first-of-type { border-top: 0; }
+.step:first-of-type, .step-flat, :is(h2, h3, h4) + .step { border-top: 0; }
 .step-num { font-family: var(--font-display); font-weight: 800; font-size: 30px; line-height: 1; color: var(--focal); min-width: 40px; }
 .step-title { font-family: var(--font-display); font-weight: 700; font-size: 19px; margin: 2px 0 6px; }
 .step-body p { margin: 0 0 8px; font-size: 16px; }
