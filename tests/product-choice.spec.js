@@ -82,7 +82,7 @@ test.describe('setting on', () => {
   test('?product= on a Guide with two versions saves the choice and goes to the right one', async ({ page }) => {
     await page.goto(on.url + '/?product=restaurant');
     await page.goto(on.url + '/rail-installation/?product=home');
-    await expect(page).toHaveURL(/\/home-install-rails\/\?product=home$/);
+    await expect(page).toHaveURL(/\/rail-installation\/\?product=home$/);
     await page.goto(on.url + '/');
     await expect(page.getByRole('heading', { name: 'Focal for Homes', exact: true })).toBeVisible();
   });

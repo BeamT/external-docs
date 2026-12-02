@@ -66,6 +66,6 @@ After assigning every heater, it's critical to confirm each heater was assigned 
 
 ## Install complete
 
-That's the last step of the install. Walk the restaurant through [System Setup & Control]({{ site.baseurl }}/system-setup-control/) before you go, so staff can run the system themselves.
+That's the last step of the install. Walk the restaurant through [Setup & Control]({{ site.baseurl }}/setup-control/) before you go, so staff can run the system themselves.
 
 If anything won't come online or behaves oddly, see [Troubleshooting]({{ site.baseurl }}/troubleshooting/). For service, replacements, or full specifications, see [Warranty & Service]({{ site.baseurl }}/warranty-service/).

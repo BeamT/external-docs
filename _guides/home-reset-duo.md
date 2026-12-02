@@ -15,7 +15,7 @@ Hold times are starting values tuned on hardware; re-check esp32/include/input/g
 Remove this comment once confirmed.
 -->
 
-Factory reset removes the Duo's saved WiFi settings and unlinks the Duo from your account. Use it when you're passing the Duo to a new owner, or when Focal Support asks you to. To keep using it afterward, set it up again with [Setup & Control]({{ site.baseurl }}/home-setup-control/).
+Factory reset removes the Duo's saved WiFi settings and unlinks the Duo from your account. Use it when you're passing the Duo to a new owner, or when Focal Support asks you to. To keep using it afterward, set it up again with [Setup & Control]({{ site.baseurl }}/setup-control/).
 
 ## On this page
 

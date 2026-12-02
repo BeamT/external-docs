@@ -80,7 +80,7 @@ test.describe('rule 2 and 3: a Product chosen', () => {
     const before = await urls(page);
     expect(before.length).toBeGreaterThan(0);
     // Home results are only Guides tagged both or home.
-    for (const u of before) expect(u).toMatch(/home-start-here|home-install-rails|home-install-heaters|safety-and-clearances|electrical-power|maintenance|warranty/);
+    for (const u of before) expect(u).toMatch(/start-here|rail-installation|install-heaters|setup-control|safety-and-clearances|electrical-power|maintenance|warranty/);
     await expect(page.locator('#search-results .search-hit-tag')).toHaveCount(0);
     const line = more(page);
     await expect(line).toHaveText(/^\d+ more in Restaurant guides ›$/);
