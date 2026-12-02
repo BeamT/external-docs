@@ -211,10 +211,15 @@ a { color: inherit; }
 .product-block { margin: 18px 0; }
 .product-block > :first-child { margin-top: 0; }
 .product-block > :last-child { margin-bottom: 0; }
+/* A heading goes with the block right after it, unless a block for the shown Product follows that one
+   (a section with a block for each Product keeps its heading either way). */
 .doc[data-product="restaurant"] .product-block[data-product-only="home"],
 .doc[data-product="home"] .product-block[data-product-only="restaurant"],
-.doc[data-product="restaurant"] :is(h2, h3):has(+ .product-block[data-product-only="home"]),
-.doc[data-product="home"] :is(h2, h3):has(+ .product-block[data-product-only="restaurant"]) { display: none; }
+.doc[data-product="restaurant"] :is(h2, h3):has(+ .product-block[data-product-only="home"]):not(:has(+ .product-block[data-product-only="home"] + .product-block[data-product-only="restaurant"])),
+.doc[data-product="home"] :is(h2, h3):has(+ .product-block[data-product-only="restaurant"]):not(:has(+ .product-block[data-product-only="restaurant"] + .product-block[data-product-only="home"])),
+/* The print packet is Restaurant. */
+.packet-guide .product-block[data-product-only="home"],
+.packet-guide :is(h2, h3):has(+ .product-block[data-product-only="home"]):not(:has(+ .product-block[data-product-only="home"] + .product-block[data-product-only="restaurant"])) { display: none; }
 .product-line { margin: 0 0 8px; color: var(--ink-soft); font-size: 15px; }
 .product-line a { color: var(--focal-ink); }
 .doc[data-guide-product="both"] .product-line [data-for], .doc[data-guide-product="both"] .product-switch { display: none; }
@@ -314,7 +319,9 @@ main :is(.step-grid, .step-row) .step-figure img[src$=".png"] { width: 100%; }
   .doc-body h2 { break-after: avoid; }
   /* the "On this page" jump links do nothing on paper */
   .doc-body h2#on-this-page,
-  .doc-body h2#on-this-page + ul { display: none; }
+  .doc-body h2#on-this-page + ul,
+  .doc-body h2#on-this-page + .product-block:has(> ul:only-child),
+  .doc-body h2#on-this-page + .product-block + .product-block:has(> ul:only-child) { display: none; }
   a { text-decoration: none; color: #000; }
   .diagram, .step-figure, .guide-row { border-color: #ccc; }
   /* diagrams print at full size, not the on-screen height cap */
@@ -356,7 +363,9 @@ main :is(.step-grid, .step-row) .step-figure img[src$=".png"] { width: 100%; }
 .packet-ver { color: var(--ink-soft); font-size: 13px; }
 /* the "On this page" heading + its list, hidden in the packet to avoid dead links */
 .packet-guide h2#on-this-page,
-.packet-guide h2#on-this-page + ul { display: none; }
+.packet-guide h2#on-this-page + ul,
+.packet-guide h2#on-this-page + .product-block:has(> ul:only-child),
+.packet-guide h2#on-this-page + .product-block + .product-block:has(> ul:only-child) { display: none; }
 /* every section is already on the page, so the per-step "Next" CTA is dead weight here */
 .packet-guide .next-link { display: none; }
 .packet-end { margin: 30px 0 60px; color: var(--ink-soft); font-size: 14px; }

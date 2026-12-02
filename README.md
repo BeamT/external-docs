@@ -103,6 +103,16 @@ reader's Product, and `assets/product.js` finds it in this order:
 Guides with one version never ask and ignore `?product=`. With the setting off
 none of this runs.
 
+**One Guide per task.** Name and address a Guide for what the reader is trying to
+do, not for the Product, so Start Here, Install Rails, Install Heaters and Setup &
+Control each have one URL. Tag it `both` and show what differs with `productonly.html`:
+one block per Product after the section's heading, back to back (the heading stays
+for both). A Product with nothing yet gets `Coming soon.` in a Home block. Only
+split a Guide in two when the task itself differs (`home-wifi-requirements` and
+`wifi-requirements` stay apart because they sit in different stages). The old
+`home-*` and `system-setup-control` addresses live on as redirects in
+`legacy-redirects/`.
+
 `tests/product-choice.spec.js` covers both settings. Build the site twice
 before running it:
 

@@ -65,7 +65,7 @@ test('each tab filters the list and the address bar follows', async ({ page }) =
   await page.getByRole('tab', { name: 'Operate' }).click();
   expect(page.url()).toContain('?stage=operate');
   expect(await titles(page)).toEqual(
-    expect.arrayContaining(['System Setup & Control', 'Individual Heater Control']));
+    expect.arrayContaining(['Setup & Control', 'Individual Heater Control']));
   await expect(page.locator('.guide-row--lead')).toHaveCount(0);
 
   await page.getByRole('tab', { name: 'Service' }).click();

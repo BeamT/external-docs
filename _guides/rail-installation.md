@@ -2,19 +2,21 @@
 title: Install Rails
 audience: [installer]
 audience_order: {installer: 40}
-product: restaurant
+product: both
 stage: [install]
-install_order: {restaurant: 40}
+install_order: {restaurant: 40, home: 40}
 order: 30
-equivalent: /home-install-rails/
 summary: Mount the Rails and power them on.
 version: "2.0"
 updated: "2026-11-23"
 ---
 
+{% capture soon %}Coming soon.{% endcapture %}
+{% include productonly.html for="home" content=soon %}
 
 ## On this page
 
+{% capture toc %}
 - [Before you start](#before-you-start)
 - [About the Rails](#about-the-rails)
 - [Rail placement over the table](#rail-placement-over-the-table)
@@ -25,11 +27,17 @@ updated: "2026-11-23"
 - [Different mounting methods](#different-mounting-methods)
 - [Post-mount checks](#post-mount-checks)
 - [Plug in the Rail](#plug-in-the-rail)
+{% endcapture %}
+{% include productonly.html for="restaurant" content=toc %}
 
+{% capture intro %}
 {% include diagram.html src="rail-03-rail-mounted.png" caption="The finished install, underside bracket shown: the Rail hangs level from two brackets on drop-down pipes." %}
+{% endcapture %}
+{% include productonly.html for="restaurant" content=intro %}
 
 ## Before you start
 
+{% capture body %}
 Read [Safety & Clearances]({{ site.baseurl }}/safety-and-clearances/) first. If you have a site plan, confirm each Rail's location, length and height against it. If you don't, decide those three before you mount anything.
 
 - **Opening end:** heaters slide on at the end opposite the cord-exit end. Leave at least 4" past it, clear of walls, posts and beams.
@@ -39,29 +47,41 @@ Read [Safety & Clearances]({{ site.baseurl }}/safety-and-clearances/) first. If 
 {% include dodont.html do="Confirm the mounting surface is solid and can hold 300 lb. For concrete, bring your own fasteners rated for 150 lb at each bracket." dont="Mount to anything that flexes or isn't rated for the load." %}
 
 {% include warn.html text="Do not power on the Rail until mounting is complete and clearances are verified." %}
+{% endcapture %}
+{% include productonly.html for="restaurant" content=body %}
 
 ## About the Rails
 
+{% capture body %}
 The Rail holds the Focal heaters, which go on after the Rail is up. Rails come in three lengths:
 
 {% include railtable.html %}
 
 The T-slot on top takes the mounting hardware. The heaters slide onto a separate track underneath, so they never get in its way.
+{% endcapture %}
+{% include productonly.html for="restaurant" content=body %}
 
 ## Rail placement over the table
 
+{% capture body %}
 Ideally the Rail runs down the center of the table, so heat hits the middle of each guest's chest, not the top of their head. If the Rail has to be off-center, heaters can be angled towards the guests.
 
 {% include diagram.html src="rail-placement.png" caption="Center the Rail over the table. If it has to be off-center, heaters can be angled toward guests." %}
+{% endcapture %}
+{% include productonly.html for="restaurant" content=body %}
 
 ## Watch the video
 
+{% capture body %}
 Watch the full video once before you start. Refer to the step-by-step written instructions below.
 
 {% include video.html id="mount-video" src="rails-installation.mp4" poster="rails-installation-poster.jpg" qr="rails-installation-qr.svg" caption="Mounting the Rail, start to finish" %}
+{% endcapture %}
+{% include productonly.html for="restaurant" content=body %}
 
 ## Choose your mounting
 
+{% capture body %}
 Make two choices: a bracket type, then a fastening method. The tools for each are listed together under [What to bring](#what-to-bring).
 
 ### Bracket type
@@ -79,9 +99,12 @@ Make two choices: a bracket type, then a fastening method. The tools for each ar
 
 
 For concrete, supply your own fasteners rated for 150 lb at each bracket. None of these fit your site? See [Different mounting methods](#different-mounting-methods).
+{% endcapture %}
+{% include productonly.html for="restaurant" content=body %}
 
 ## Gather the kit and tools
 
+{% capture body %}
 ### Overhead mounting kit hardware
 
 The overhead mounting kit includes two pre-built Rail block assemblies, two of each bracket type, plus fasteners for all three fastening methods. Use two brackets per Rail.
@@ -114,10 +137,12 @@ Then add the tools for the choices you made:
 | Wood screws      | Drill bit for #12 screw pilot holes                          |
 | Through bolts    | Drill bit for 1/4-20 through holes<br>7/16" wrench or socket |
 | Tapped holes     | 1/4-20 tap<br>Drill bit for 1/4-20 tap                       |
-
+{% endcapture %}
+{% include productonly.html for="restaurant" content=body %}
 
 ## Mount the Rail
 
+{% capture body %}
 <!-- 2" max for through bolts: 3.5" screw - bracket (19.69 mm underside, 25 mm side) - SAE washer (~0.065") - nylon lock nut (~0.33"). Gives 2.33" underside, 2.12" side; rounded down. Washer/nut thickness are typical values, not measured. -->
 
 <!-- 1/2" min for tapped holes: 1.5" screw - bracket (0.775" underside, 0.984" side) leaves 0.73" / 0.52" of screw in the metal. 1/2" gives ~10 threads of engagement. Unverified against a pull test. -->
@@ -139,26 +164,35 @@ Then add the tools for the choices you made:
 {% include step.html number="4" title="Attach the Rail to the pipes" after="Make sure the pipes hang straight down and give the Rail a shake to confirm it's solid." captions="Lift the Rail up under the pipes, ideally with a second person.|Slide each block under its pipe, then lift so the pipe seats in the block.|Tighten the block's set screws with the 1/8\" L-wrench, using the full handle until they stop.|Tighten the two T-nut screws on top with the T30 L-wrench." diagram="rail-03-raise-rail.png,rail-03-rail-mounted.png,rail-03-set-screws.png+rail-03-tnut-screws.png" %}
 
 {% include step.html number="5" title="Re-check all set screws" body="Go back to every mount and re-tighten each set screw with the 1/8\" L-wrench, using the full handle until it stops." %}
+{% endcapture %}
+{% include productonly.html for="restaurant" content=body %}
 
 ## Different mounting methods
 
+{% capture body %}
 Focal offers mounting hardware, but off-the-shelf hardware also works through the T-slot. Any mounting hardware must connect to the Rail through T-nuts. Some sites need a different approach:
 
 - A threaded rod as a drop-down
 - A U-bolt to attach unistrut to a pipe
 - Attaching the Rail directly to a wood beam with through bolts, without a drop-down, using 1/4-20 machine screws and SAE washers
 - An L-bracket to unistrut when Rails run perpendicular to a wall
+{% endcapture %}
+{% include productonly.html for="restaurant" content=body %}
 
 ## Post-mount checks
 
+{% capture body %}
 {% include checklist.html items="Every fastener fully tightened, with set screws re-tightened using the full handle of the 1/8\" L-wrench, and the Rail swings no more than 1/4\" from rest in either direction | Pipes plumb and Rail level | Rail height and location match the site plan or your planned layout | All clearances in Safety & Clearances are met" %}
 
 {% include warn.html text="Under-tightened set screws will allow the Rail to drop under load." %}
-
+{% endcapture %}
+{% include productonly.html for="restaurant" content=body %}
 
 ## Plug in the Rail
 
+{% capture body %}
 {% include dodont.html do="Plug into a GFCI-protected outdoor outlet on the Rail's own circuit. If the cable can't reach, use an extension cord rated 12 AWG or heavier." dont="Use a power strip, a lighter extension cord, or a circuit shared with another Rail." %}
 
 Run the cable along the Rail, up the mounting hardware, or along posts and beams so it stays out of sight from guests. Plug into the outlet, then turn on the Rail switch. It's on the cord-exit end, underneath the Rail. Secure any slack with clips or ties so nothing hangs below the bottom of the Rail.
-
+{% endcapture %}
+{% include productonly.html for="restaurant" content=body %}

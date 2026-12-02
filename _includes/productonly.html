@@ -4,7 +4,7 @@ Capture the content first so Markdown renders inside it:
   {% include productonly.html for="restaurant" content=body %}
 On screen it shows only when the Guide page's Product matches (see _layouts/guide.html);
 in print too. Put the block under the section's
-heading: search.json reads data-product-only to mark that section Restaurant-only or
+heading (a section that differs by Product takes one block per Product, back to back, and keeps its heading): search.json reads data-product-only to mark that section Restaurant-only or
 Home-only.{% endcomment %}
 <div class="product-block" data-product-only="{{ include.for }}">
 {{ include.content | markdownify }}
