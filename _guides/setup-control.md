@@ -148,7 +148,7 @@ Inside your hours, heaters turn on when guests sit down and turn off when they l
 2. Tap **Add heater**.
 3. Follow the steps in the app. It shows you how to put the Duo in setup mode with the pull string, then connects it to your WiFi.
 
-Check your network against [WiFi and app requirements]({{ site.baseurl }}/home-wifi-requirements/) first. When setup is complete, the lights flash green three times.
+Check your network against [WiFi Requirements]({{ site.baseurl }}/home-wifi-requirements/) first. When setup is complete, the lights flash green three times.
 {% endcapture %}
 {% include productonly.html for="home" content=body %}
 

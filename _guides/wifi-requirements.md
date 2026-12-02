@@ -5,7 +5,7 @@ audience_order: {customer: 60}
 product: restaurant
 stage: [install]
 order: 110
-summary: Check and improve WiFi for your Focal Hub.
+summary: WiFi requirements and how to fix a weak connection.
 version: "1.0"
 updated: "2026-10-08"
 ---

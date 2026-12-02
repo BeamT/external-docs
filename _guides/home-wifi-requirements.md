@@ -1,10 +1,10 @@
 ---
-title: WiFi and app requirements
+title: WiFi Requirements
 product: home
 stage: [operate]
 operate_order: {home: 30}
 order: 210
-summary: What your WiFi needs for a Focal Duo, and how to fix a weak connection.
+summary: WiFi requirements and how to fix a weak connection.
 version: "1.0"
 updated: "2026-11-25"
 ---
