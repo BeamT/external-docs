@@ -73,7 +73,7 @@ test.describe('setting on', () => {
     await expect(page.locator('.product-tab[data-product="home"]')).toHaveAttribute('aria-current', 'page');
     const home = await titles(page);
     expect(home).toContain('Electrical & Power Requirements'); // tagged both
-    expect(home).not.toContain('Troubleshooting');             // Restaurant only
+    expect(home).not.toContain('Replace Heaters');             // Restaurant only
     await page.goto(on.url + '/');
     await expect(page.getByRole('heading', { name: 'Focal for Homes', exact: true })).toBeVisible();
     expect(await titles(page)).toEqual(home);
@@ -89,7 +89,7 @@ test.describe('setting on', () => {
 
   test('?product= on a Guide with one version changes nothing', async ({ page }) => {
     await page.goto(on.url + '/?product=restaurant');
-    await page.goto(on.url + '/troubleshooting/?product=home');
+    await page.goto(on.url + '/replace-heaters/?product=home');
     await page.goto(on.url + '/');
     await expect(page.getByRole('heading', { name: 'Focal for Restaurants', exact: true })).toBeVisible();
   });
@@ -115,7 +115,7 @@ test.describe('setting on', () => {
 
   test('opening a Guide without ?product= never changes the choice; both-tagged Guide shows the saved choice', async ({ page }) => {
     await page.goto(on.url + '/?product=home');
-    await page.goto(on.url + '/troubleshooting/'); // Restaurant-only Guide
+    await page.goto(on.url + '/replace-heaters/'); // Restaurant-only Guide
     await expect(page.locator('.product-tab[data-product="restaurant"]')).toHaveAttribute('aria-current', 'page');
     await expect(page.locator('.product-tab[data-product="home"]')).not.toHaveAttribute('aria-current', 'page');
     await page.goto(on.url + '/');
