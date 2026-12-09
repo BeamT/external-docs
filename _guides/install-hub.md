@@ -21,13 +21,13 @@ updated: "2026-10-22"
 
 The Focal Hub is the heaters' link to the internet. It lets guests turn on heat with the QR code, lets staff control heaters from the Focal Control app, and runs schedules. If it loses its signal, all of that stops working, so placement matters.
 
-Some Hubs arrive already configured for the restaurant's WiFi. Others you configure on site, which takes a couple of minutes from your phone. Once it's plugged in, you'll check which one you have.
+The Hub connects to the internet one of two ways. If the restaurant ran a network cable to the Hub Location, you plug the cable into the Hub. Otherwise the Hub uses the restaurant's WiFi. Some Hubs arrive already configured for that WiFi. Others you configure on site, which takes a couple of minutes from your phone. Once it's plugged in, you'll check which one you have.
 
 You need:
 
 - **The Focal Hub and its power cord**
 - **The site plan**, which marks the Hub Location
-- **A phone**, plus the restaurant's WiFi network name and password (from Focal or the restaurant), in case the Hub isn't configured yet
+- **A phone** (not needed if there's a network cable), plus the restaurant's WiFi network name and password (from Focal or the restaurant), in case the Hub isn't configured yet
 
 The restaurant should already have checked that their WiFi meets the [WiFi Requirements]({{ site.baseurl }}/wifi-requirements/) where the Hub goes.
 
@@ -46,17 +46,15 @@ The Hub talks wirelessly to the heaters and, unless there's a network cable, to 
 
 ## Steps
 
-{% include warn.html text="Check the WiFi connection before you mount the Hub. The QR code is on top of the Hub, so you can't reach it once it's mounted, and it only works while the Hub has power." %}
+{% include warn.html text="Check the WiFi connection before you mount the Hub. The QR code is on the Focal Hub, and you can't reach it once it's mounted. It only works while the Hub has power." %}
 
-{% include step.html number="1" title="Plug it in" body="Hold the Hub at the designated spot and plug it into a standard outlet. Avoid outlets on a light switch: if the outlet loses power, the heaters go offline." %}
+{% include step.html number="1" title="Plug it in" body="Hold the Hub at the designated spot and plug it into a standard outlet. Avoid outlets on a light switch: if the outlet loses power, the heaters go offline. If the restaurant ran a network cable to the Hub Location, plug it into the Hub now. Leave a drip loop: let the cable hang down below the Hub's port before it rises back up into it, so water drips off the bottom of the loop instead of running into the Hub." %}
 
-{% include step.html number="2" title="Check the Hub's WiFi connection" body="Skip this step if the restaurant ran a network cable to the Hub Location. Otherwise, with the Hub plugged in, scan the QR code on top of the Hub with your phone's camera. When your phone asks you to sign in to the network, tap Sign in. The page that opens shows whether the Hub is connected. If it is, move on to mounting. If not, enter the restaurant's WiFi network name and password, and the page should then show the Hub as connected." %}
+{% include step.html number="2" title="Check the Hub's WiFi connection" body="Skip this step if you plugged in a network cable. Otherwise, with the Hub plugged in, scan the QR code on the Focal Hub with your phone's camera. When your phone asks you to sign in to the network, tap Sign in. The page that opens shows whether the Hub is connected. If it is, move on to mounting. If not, enter the restaurant's WiFi network name and password, and the page should then show the Hub as connected." %}
 
 {% include warn.html text="Use the network the restaurant tested, usually their staff WiFi. Guest WiFi with a sign-in page won't work. If the page still doesn't show the Hub as connected, check the network name and password and try again, then contact Focal." %}
 
-{% include step.html number="3" title="Mount the Hub" body="Mount the Hub on the wall at the designated spot, keeping it plugged in." %}
-
-{% include step.html number="4" title="Connect the network cable, if there is one" body="If the restaurant ran a network cable to the Hub Location, plug it into the Hub. Leave a drip loop: let the cable hang down below the Hub's port before it rises back up into it, so water drips off the bottom of the loop instead of running into the Hub. No cable? The Hub uses WiFi instead." %}
+{% include step.html number="3" title="Mount the Hub" body="Mount the Hub on the wall at the designated spot, keeping it plugged in. If there's a network cable, keep the drip loop." %}
 
 ## Final checks
 
