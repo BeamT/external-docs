@@ -7,8 +7,8 @@ stage: [install]
 install_order: {restaurant: 30}
 order: 20
 summary: Plug in the Focal Hub, connect it to WiFi if needed, then mount it.
-version: "2.4"
-updated: "2026-10-22"
+version: "2.5"
+updated: "2026-12-21"
 ---
 
 ## On this page
@@ -63,3 +63,5 @@ The Hub talks wirelessly to the heaters and, unless there's a network cable, to 
 {% include checklist.html items="Hub is mounted at the Hub Location, or as close to it as you could get | Hub is plugged into an outlet that isn't on a light switch | Network cable, if any, is plugged in with a drip loop | No network cable: the Hub's sign-in page shows it's connected" %}
 
 If you used a network cable, you can't see from the Hub whether it's online yet. You'll find out when you assign heaters: if heaters won't assign or don't respond, check the Hub first.
+
+{% include helpline.html %}

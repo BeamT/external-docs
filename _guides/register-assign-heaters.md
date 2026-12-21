@@ -7,8 +7,8 @@ stage: [install]
 install_order: {restaurant: 60}
 order: 60
 summary: Scan and assign each heater to its slot.
-version: "1.6"
-updated: "2026-11-16"
+version: "1.7"
+updated: "2026-12-21"
 ---
 
 ## On this page
@@ -30,7 +30,7 @@ You need:
 * Every heater already seated in its Rail slot and powered on. Each heater's orange and purple LEDs should be lit before you scan, which means it is getting power. If they are dark, check that the Rail is plugged in, the Rail's power switch is on (at the cord-exit end, underneath the Rail) and the breaker is on.
 * About 30 minutes.
 
-{% include warn.html text="Heaters can only be assigned while the site is online. If heaters won't assign or don't respond, check that the site's Focal Hub, or networking box on older systems, is plugged in and has internet. If it does and heaters still won't assign, contact Focal." %}
+{% include warn.html text="Heaters can only be assigned while the site is online. If heaters won't assign or don't respond, check that the site's Focal Hub, or networking box on older systems, is plugged in and has internet. If it does and heaters still won't assign, call the install help line at the bottom of this page." %}
 
 {% include warn.html text="The software layout must match reality. If a heater is assigned to the wrong slot, staff will turn on the wrong heater and think the system is broken." %}
 
@@ -69,3 +69,5 @@ After assigning every heater, it's critical to confirm each heater was assigned 
 That's the last step of the install. Walk the restaurant through [Setup & Control]({{ site.baseurl }}/setup-control/) before you go, so staff can run the system themselves.
 
 If anything won't come online or behaves oddly, see [Troubleshooting]({{ site.baseurl }}/troubleshooting/). For service, replacements, or full specifications, see [Warranty & Service]({{ site.baseurl }}/warranty-service/).
+
+{% include helpline.html %}

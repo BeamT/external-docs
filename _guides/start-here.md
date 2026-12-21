@@ -8,8 +8,8 @@ install_order: {restaurant: 5, home: 5}
 order: 5
 summary: Pre-job checklist and the full install sequence at a glance.
 lead: true
-version: "1.9"
-updated: "2026-11-17"
+version: "1.10"
+updated: "2026-12-21"
 ---
 
 ## On this page
@@ -55,6 +55,9 @@ Here's the whole job in order. Each guide ends with a link to the next one. Star
 {% include stepitem.html number="6" title="Troubleshooting" body="Get help with issues." %}
 {% endcapture %}
 {% include productonly.html for="restaurant" content=restaurant_steps %}
+
+{% capture body %}{% include helpline.html %}{% endcapture %}
+{% include productonly.html for="restaurant" content=body %}
 
 {% capture home_steps %}
 {% include stepitem.html number="1" title="Safety & Clearances" body="Required clearances and safety guidelines for every install." %}

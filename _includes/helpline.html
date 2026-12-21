@@ -1,0 +1,15 @@
+{%- comment -%}
+Single source of truth for the install help line. For installers stuck on site, so it
+appears only on the Restaurant install guides and the installer packet, never on
+customer-facing pages (Troubleshooting, Fixit, Warranty, emails).
+  {% include helpline.html %}                  plain paragraph, for install guides
+  {% include helpline.html style="compact" %}  inline one-liner, for the packet cover
+In a Guide tagged both, wrap it so only Restaurant readers see it:
+  {% capture body %}{% include helpline.html %}{% endcapture %}
+  {% include productonly.html for="restaurant" content=body %}
+{%- endcomment -%}
+{%- if include.style == "compact" -%}
+Stuck on site? Call <a href="tel:+18775036225">1-877-50-FOCAL (1-877-503-6225)</a> or email <a href="mailto:support@focalheat.co">support@focalheat.co</a>
+{%- else -%}
+<p>Stuck on site? Try the <a href="{{ site.baseurl }}/troubleshooting/">troubleshooting guide</a>. Still stuck? Call the Focal install help line at <a href="tel:+18775036225">1-877-50-FOCAL (1-877-503-6225)</a> or email <a href="mailto:support@focalheat.co">support@focalheat.co</a>.</p>
+{%- endif -%}
