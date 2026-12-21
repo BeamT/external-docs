@@ -7,8 +7,8 @@ stage: [install]
 install_order: {restaurant: 40, home: 40}
 order: 30
 summary: Mount the Rails and power them on.
-version: "2.0"
-updated: "2026-11-23"
+version: "2.1"
+updated: "2026-12-21"
 ---
 
 {% capture soon %}Coming soon.{% endcapture %}
@@ -195,4 +195,7 @@ Focal offers mounting hardware, but off-the-shelf hardware also works through th
 
 Run the cable along the Rail, up the mounting hardware, or along posts and beams so it stays out of sight from guests. Plug into the outlet, then turn on the Rail switch. It's on the cord-exit end, underneath the Rail. Secure any slack with clips or ties so nothing hangs below the bottom of the Rail.
 {% endcapture %}
+{% include productonly.html for="restaurant" content=body %}
+
+{% capture body %}{% include helpline.html %}{% endcapture %}
 {% include productonly.html for="restaurant" content=body %}

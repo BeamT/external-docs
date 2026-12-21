@@ -7,8 +7,8 @@ stage: [install]
 install_order: {restaurant: 50, home: 50}
 order: 40
 summary: Install heaters onto the Rail.
-version: "1.7"
-updated: "2026-12-01"
+version: "1.8"
+updated: "2026-12-21"
 ---
 
 {% capture soon %}Coming soon.{% endcapture %}
@@ -93,4 +93,7 @@ Watch the full video once before you start. Refer to the step-by-step written in
 
 {% include warn.html text="You're not done yet. Staff can't control these heaters until each one is assigned to its slot in the Focal Control app. Assign them now, before you leave the site." %}
 {% endcapture %}
+{% include productonly.html for="restaurant" content=body %}
+
+{% capture body %}{% include helpline.html %}{% endcapture %}
 {% include productonly.html for="restaurant" content=body %}
