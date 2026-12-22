@@ -6,13 +6,14 @@ product: restaurant
 stage: [install]
 order: 110
 summary: WiFi requirements and how to fix a weak connection.
-version: "1.0"
-updated: "2026-10-08"
+version: "1.1"
+updated: "2026-12-22"
 ---
 ## On this page
 
 - [Why we ask](#why-we-ask)
 - [Requirements](#requirements)
+- [WiFi networks the Hub creates](#wifi-networks-the-hub-creates)
 - [Test your WiFi](#test-your-wifi)
 - [If your WiFi needs improvement](#if-your-wifi-needs-improvement)
 - [Option 1: Run a network cable to the Hub](#option-1-run-a-network-cable-to-the-hub)
@@ -34,18 +35,31 @@ Focal heaters are connected to and controlled by a **Focal Hub**, a small box mo
 | Download speed | **10 Mbps**                                                                                                                                                          |
 | Upload speed   | **10 Mbps**                                                                                                                                                          |
 | Hub location   | Covered, near a standard power outlet, in line of sight and within 50 ft of the heaters. If you have a Focal-provided site plan, use the Hub Location marked on it |
+| WiFi band | **5 GHz** where the Hub is mounted. Not needed with a [network cable](#option-1-run-a-network-cable-to-the-hub) |
 
 
-**For your IT person:** the Hub gets its address by DHCP (no static IP needed) and works on an isolated network or your main one. It uses 10.10.10.0/24 internally, so the network it joins can't use or include that range.
+**For your IT person:** the Hub gets its address by DHCP (no static IP needed) and works on an isolated network or your main one. It uses 10.10.10.0/24 and 10.10.20.0/24 internally, so the network it joins can't use or include those ranges. No port forwarding or inbound firewall rules are needed.
 
 Your network is yours to set up and maintain. We're happy to advise, but we don't install, sell or support non-Focal network equipment.
+
+## WiFi networks the Hub creates
+
+The Hub creates its own WiFi for Focal equipment. Your IT person may see these names, where XXXXXX is your Hub ID:
+
+| Network name | What it's for |
+| --- | --- |
+| `Focal-Duo-XXXXXX` | Runs the heaters, on 2.4 GHz |
+| `Beam_Wifi` | Heater setup and replacements |
+| `FocalHub-Setup-XXXXXX` | Connecting the Hub to your network |
+
+All are password protected. Don't connect other devices to them. If your IT person needs the heaters on a particular WiFi channel, contact us before install.
 
 ## Test your WiFi
 
 {% include checklist.html items="Any phone | The free <a href='https://www.speedtest.net/apps/mobile'><strong>Speedtest by Ookla</strong></a> app | About 10 minutes, ideally during service hours" %}
 
 1. Install the free [**Speedtest by Ookla**](https://www.speedtest.net/apps/mobile) app on your phone.
-2. Join the WiFi the Hub will use, usually your **staff network**.
+2. Join the WiFi the Hub will use, usually your **staff network**. If your router has separate 2.4 GHz and 5 GHz names, join the 5 GHz one.
 3. Stand where the Hub will go and hold your phone at about mounting height.
 4. Run the test a few times, ideally during service hours, when your network is busiest.
 
