@@ -166,7 +166,7 @@ A long pull does something else: it lets you slide the Duo along the Rail, as de
 {% capture body %}
 Give the string a long pull to release the Duo from the Rail. Slide the Duo along the Rail to where you want it, then let go of the string to lock it back in place.
 
-<!-- Wording from restaurant Individual Heater Control ("Slide the heater on the Rail"). Not yet confirmed for Home: whether heat stays on while it's released, whether the app notices the move, and whether a hot-lamp or weight warning is needed. Link to Home Install Heaters once that guide exists. -->
+<!-- Wording from restaurant Individual Heater Control ("Slide the heater on the Rail"). Not yet confirmed for Home: whether heat stays on while it's released, whether the app notices the move, and whether a hot-lamp or weight warning is needed. Consider linking to Install Duos. -->
 {% endcapture %}
 {% include productonly.html for="home" content=body %}
 
