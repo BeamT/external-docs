@@ -13,7 +13,7 @@ The Product sold to restaurants and other commercial venues. It uses a Focal Hub
 _Avoid_: Commercial, Pro
 
 **Home**:
-The Product sold to homeowners (Focal Home). Each Duo joins the home WiFi directly and is set up and controlled in a mobile app, with no Focal Hub and no waitstaff UI.
+The Product sold to homeowners (Focal Home). Its app is called Focal Heat. Each Duo joins the home WiFi directly and is set up and controlled in a mobile app, with no Focal Hub and no waitstaff UI.
 _Avoid_: Consumer, Duo for Homes
 
 **Stage**:

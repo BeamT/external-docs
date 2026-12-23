@@ -93,7 +93,7 @@ reader's Product, and `assets/product.js` finds it in this order:
 1. `?product=` in the link. It wins, and it is saved. On a `both` Guide it picks
    the content; on a single-Product Guide for the other Product it goes to the
    `equivalent:` Guide. Link the right version with
-   `/safety-and-clearances/?product=home` (the Focal Home app can do the same).
+   `/safety-and-clearances/?product=home` (the Focal Heat app can do the same).
 2. The saved choice. On a `both` Guide the address bar then shows
    `?product=<choice>`, so a copied URL carries it.
 3. Nothing: the reader is sent to the landing page (`/?return=/guide/`), picks a

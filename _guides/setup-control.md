@@ -12,7 +12,7 @@ updated: "2026-10-21"
 ---
 
 <!--
-DRAFT FOR REVIEW. Deliberately short: the Focal Home app's own instructions are the
+DRAFT FOR REVIEW. Deliberately short: the Focal Heat app's own instructions are the
 reference and can change, so this guide only covers what the app can't (the pull string). Source: Notion "Setup Mode and reset gestures, LED patterns and Setup
 Network name confirmed" (2026-12-01) plus Loren's pasted WiFi setup and reset text.
 Hold times are starting values tuned on hardware; re-check esp32/include/input/gesture_timing.h.
@@ -20,15 +20,15 @@ App copy still says "hold for 10 seconds" and "blinking lights"; the app is bein
 Remove this comment once confirmed.
 -->
 
+{% capture banner %}
+<a class="fixit-banner fixit-banner--compact" href="https://apps.apple.com/us/app/focal-heat/id6843166550"><span class="fixit-banner-text"><span class="fixit-banner-eyebrow">On iPhone? Get the iOS app on the App Store</span><span class="fixit-banner-title">Android app coming soon</span></span><span class="fixit-banner-arrow" aria-hidden="true">&rarr;</span></a>
+{% endcapture %}
+{% include productonly.html for="home" content=banner %}
+
 {% capture safety_restaurant %}
 Before you use the heaters, read [Safety & Clearances]({{ site.baseurl }}/safety-and-clearances/) for burn hazards and when to stop and call Focal.
 {% endcapture %}
 {% include productonly.html for="restaurant" content=safety_restaurant %}
-
-{% capture safety_home %}
-Before you use the Duo, read [Safety & Clearances]({{ site.baseurl }}/safety-and-clearances/) for burn hazards and when to stop and call Focal.
-{% endcapture %}
-{% include productonly.html for="home" content=safety_home %}
 
 ## On this page
 
@@ -144,7 +144,7 @@ Inside your hours, heaters turn on when guests sit down and turn off when they l
 ## Set up in the app
 
 {% capture body %}
-1. Download the Focal Home app and sign in.
+1. On iPhone, download the Focal Heat app from the [iOS App Store](https://apps.apple.com/us/app/focal-heat/id6843166550) and sign in. The Android app is coming soon.
 2. Tap **Add heater**.
 3. Follow the steps in the app. It shows you how to put the Duo in setup mode with the pull string, then connects it to your WiFi.
 
