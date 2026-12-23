@@ -1,4 +1,4 @@
-// The public "Delete your Focal Home account" page (#160): Google Play and the app link to
+// The public "Delete your Focal Heat account" page (#160): Google Play and the app link to
 // /delete-account/, so it must resolve even while the Home choice is off, and be
 // listed under All for Home once it is on. Needs both builds:
 //   jekyll build --baseurl ""                                   -> _site (setting off)
@@ -43,7 +43,7 @@ test.afterAll(async () => { if (on) on.server.close(); if (off) off.server.close
 test('resolves with the Home choice off', async ({ page }) => {
   const res = await page.goto(off.url + '/delete-account/');
   expect(res.status()).toBe(200);
-  await expect(page.getByRole('heading', { name: 'Delete your Focal Home account', level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Delete your Focal Heat account', level: 1 })).toBeVisible();
   await expect(page.getByRole('link', { name: 'support@focalheat.co' })).toBeVisible();
 });
 
@@ -54,6 +54,6 @@ test('resolves with the Home choice on', async ({ page }) => {
 
 test('is listed under All for Home', async ({ page }) => {
   await page.goto(on.url + '/?product=home');
-  const row = page.locator('.guide-row:visible', { hasText: 'Delete your Focal Home account' });
+  const row = page.locator('.guide-row:visible', { hasText: 'Delete your Focal Heat account' });
   await expect(row).toHaveAttribute('href', '/delete-account/');
 });
