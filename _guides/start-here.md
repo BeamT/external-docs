@@ -64,6 +64,9 @@ Here's the whole job in order. Each guide ends with a link to the next one. Star
 
 {% include stepitem.html number="2" title="Install Rails" body="Mount the Rails and power them on." %}
 
-{% include stepitem.html number="3" title="Install Heaters" body="Install heaters onto the Rail." %}
+{% include stepitem.html number="3" title="Install Duos" body="Install Duos onto the Rail." %}
 {% endcapture %}
 {% include productonly.html for="home" content=home_steps %}
+
+{% capture body %}{% include helpline.html style="home" %}{% endcapture %}
+{% include productonly.html for="home" content=body %}
