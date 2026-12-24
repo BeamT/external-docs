@@ -6,6 +6,8 @@ product: both
 stage: [install]
 install_order: {restaurant: 40, home: 40}
 order: 30
+print_layout: compact
+print_product_label: true
 summary: Mount the Rails and power them on.
 version: "2.1"
 updated: "2026-12-21"

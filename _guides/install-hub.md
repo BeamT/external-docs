@@ -6,6 +6,7 @@ product: restaurant
 stage: [install]
 install_order: {restaurant: 30}
 order: 20
+print_layout: compact
 summary: Plug in the Focal Hub, connect it to WiFi if needed, then mount it.
 version: "2.5"
 updated: "2026-12-21"

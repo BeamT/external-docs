@@ -7,6 +7,7 @@ equivalent: /install-duos/
 stage: [install]
 install_order: {restaurant: 50}
 order: 40
+print_layout: compact
 summary: Install heaters onto the Rail.
 version: "1.8"
 updated: "2026-12-21"
@@ -42,7 +43,7 @@ Watch the full video once before you start. Refer to the step-by-step written in
 
 ## Open the Rail end
 
-{% include step.html number="1" title="Find the opening end" body="Work at the opening end of the Rail, opposite the cord-exit end. This is the end with the removable end cap (orange)." diagram="duo-01-open-end.png" %}
+{% include step.html number="1" title="Find the opening end" body="Work at the opening end of the Rail, opposite the cord-exit end. This is the end with the removable end cap (highlighted)." diagram="duo-01-open-end.png" %}
 
 {% include step.html number="2" title="Loosen and slide the bumper" body="Look up at the underside of the Rail." captions="Loosen the bumper screw with a 2 mm hex wrench.|Slide the bumper toward the center to uncover the two end cap screws." diagram="duo-01-bumper-screw.png,duo-01-bumper-slid.png" %}
 
