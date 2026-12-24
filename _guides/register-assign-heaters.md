@@ -6,6 +6,7 @@ product: restaurant
 stage: [install]
 install_order: {restaurant: 60}
 order: 60
+print_layout: compact
 summary: Scan and assign each heater to its slot.
 version: "1.7"
 updated: "2026-12-21"

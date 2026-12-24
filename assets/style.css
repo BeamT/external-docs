@@ -614,3 +614,130 @@ main .kit-img img, main .kit-img img[src$=".png"] { border: 0; border-radius: 0;
 
 /* A Guide with two versions is redirecting to ask for the Product; show nothing meanwhile. */
 .doc[data-asking] { visibility: hidden; }
+
+/* ---- compact print layout (front matter print_layout: compact) ----
+   Paper-saving, black-and-white version of a Guide: steps as two-up cards so
+   the whole Guide fits on one double-sided sheet. Screen is unaffected. */
+@media print {
+  .doc.print-compact { font-size: 9.25pt; line-height: 1.32; color: #000; }
+
+  .print-compact .doc-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; border-bottom: 2px solid #000; padding-bottom: 4px; }
+  .print-compact .doc-head h1 { font-size: 20pt; margin: 0 auto 0 0; }
+  .print-compact :is(.doc-meta, .print-only-url) { margin: 0; font-size: 8pt; color: #000; }
+  @page compact { size: auto; margin: 0.4in; }
+  .doc.print-compact { page: compact; }
+  /* Product label, only for a Guide whose Home and Restaurant printouts differ
+     (front matter print_product_label). Boxed by the title, and again at the
+     foot of every page (margin boxes: Chrome and Edge only). */
+  .doc.print-labeled[data-product] h1::after { display: inline-block; margin-left: 10px; padding: 1px 8px; border: 2px solid #000; border-radius: 5px; font-size: 12pt; letter-spacing: 0.04em; text-transform: uppercase; vertical-align: 3px; }
+  .doc.print-labeled[data-product="home"] h1::after { content: "For Homes"; }
+  .doc.print-labeled[data-product="restaurant"] h1::after { content: "For Restaurants"; }
+  @page compact-home { size: auto; margin: 0.4in; @bottom-right { content: "FOR HOMES"; font: 700 8pt Arial, sans-serif; } }
+  @page compact-restaurant { size: auto; margin: 0.4in; @bottom-right { content: "FOR RESTAURANTS"; font: 700 8pt Arial, sans-serif; } }
+  .doc.print-labeled[data-product="home"] { page: compact-home; }
+  .doc.print-labeled[data-product="restaurant"] { page: compact-restaurant; }
+
+  /* wrapping rows, not grid: Chrome breaks pages badly inside a grid */
+  .print-compact .doc-body { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px 8px; margin-top: 8px; }
+  /* Product-only wrappers step aside so their contents lay out like any other
+     block. The other Product's blocks stay hidden (more specific rule above). */
+  .print-compact .doc-body .product-block { display: contents; }
+  .print-compact .doc-body > *, .print-compact .doc-body .product-block > * { flex: 0 0 100%; min-width: 0; margin: 0; }
+  .print-compact .doc-body h2 { font-size: 12pt; margin: 4px 0 0; padding: 0; }
+  .print-compact .doc-body :is(h2, h3) { break-after: avoid; }
+  /* step 4 shows the same finished-install drawing */
+  .print-compact .doc-body > .diagram:has(img[src$="rail-03-rail-mounted.png"]) { display: none; }
+  .print-compact .doc-body p { margin: 0 0 4px; font-size: inherit; }
+  .print-compact .doc-body > :is(h2#on-this-page, h2#on-this-page + ul) { display: none; }
+
+  /* intro: first paragraph beside the parts drawing */
+  .print-compact .doc-body > :is(h2#before-you-start, h2#before-you-start + p, h2#before-you-start ~ .diagram) { order: -1; }
+  .print-compact .doc-body:has(> h2#before-you-start ~ .diagram) > :is(h2#before-you-start + p, h2#before-you-start ~ .diagram) { flex-basis: calc(50% - 4px); }
+  .print-compact .doc-body > ul { padding-left: 16px; columns: 2; column-gap: 28px; }
+  .print-compact .diagram figcaption { font-size: 8pt; color: #000; padding: 4px 8px; }
+
+  .print-compact .dodont { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .print-compact .dd { display: flex; gap: 8px; align-items: baseline; background: none; border: 1px solid #000; border-radius: 6px; padding: 4px 8px; }
+  .print-compact .dd .tag { flex: none; margin: 0; font-size: 8pt; color: #000; }
+  .print-compact .dd p { margin: 0; font-size: inherit; }
+
+  /* one card per step, two across */
+  .print-compact .doc-body .step { flex-basis: calc(50% - 4px); display: block; position: relative; border: 1px solid #999; border-radius: 6px; padding: 6px 8px; }
+  /* a step with no drawing is one short row, not half of an empty pair */
+  .print-compact .doc-body .step:not(:has(img)),
+  .print-compact .doc-body .step:has(.step-figures, .step-cols) { flex-basis: 100%; }
+  .print-compact .doc-body .step.step-variant { flex-basis: calc(50% - 4px); margin: 0; }
+  .print-compact .step-variant .step-title { padding-left: 0; }
+  .print-compact .step-num { position: absolute; top: 6px; left: 8px; width: 17px; height: 17px; min-width: 0; border: 1.5px solid #000; border-radius: 50%; color: #000; font-size: 9pt; line-height: 14px; text-align: center; }
+  .print-compact .step-title { font-size: 10.5pt; line-height: 17px; margin: 0 0 4px; padding-left: 24px; }
+  .print-compact .step-figure, .print-compact .diagram { border: 0; border-radius: 0; margin: 0; }
+  main .print-compact .step-figure:has(> img[src$=".png"]) { width: auto; }
+  .print-compact .step-figures { display: flex; gap: 8px; max-width: none; }
+  .print-compact .step-figures > * { flex: 1 1 0; min-width: 0; }
+  .print-compact .step-figure figcaption { font-size: inherit; line-height: inherit; padding: 2px 0; border: 0; }
+  .print-compact .step-figures figcaption::before { color: #000; }
+  main .print-compact .step-figure img[src$=".png"] { width: 100%; max-height: 1.5in; object-fit: contain; object-position: center; filter: grayscale(1) brightness(1.03); }
+  main .print-compact .step-figures .step-figure img[src$=".png"] { max-height: 1.2in; }
+  main .print-compact .diagram img[src$=".png"] { width: 100%; max-height: 1.5in; object-fit: contain; object-position: center; filter: grayscale(1) brightness(1.03); }
+
+  .print-compact .checklist { grid-template-columns: 1fr; gap: 3px; }
+  .print-compact .checklist li { border: 0; padding: 0; gap: 8px; font-size: inherit; }
+  .print-compact .checklist li::before { width: 9px; height: 9px; margin-top: 2px; background: none; border: 1px solid #000; border-radius: 1px; }
+
+  /* side-by-side alternatives (stepcols) */
+  .print-compact .step-jump { display: none; }
+  .print-compact .step-cols { grid-template-columns: minmax(0, 1fr) auto minmax(0, 2fr); gap: 8px; margin: 0; }
+  .print-compact .step-or { flex-direction: column; gap: 4px; margin: 0; font-size: 8pt; color: #000; }
+  .print-compact .step-or::before, .print-compact .step-or::after { width: 1px; height: auto; }
+  .print-compact .step-col { gap: 2px; }
+  .print-compact .step-col-title { font-size: inherit; }
+  .print-compact .step-col-figs { gap: 8px; }
+  .print-compact .step-col-figs:not(.numbered) { grid-template-columns: minmax(0, 1fr); }
+  .print-compact .step-col-figs figure { border: 0; border-radius: 0; }
+  .print-compact .step-col-figs figcaption { font-size: inherit; line-height: inherit; padding: 2px 0; border: 0; }
+  .print-compact .step-col-figs.numbered figcaption::before { color: #000; }
+  main .print-compact .step-col-figs img[src$=".png"] { max-height: 1.15in; }
+
+  main .print-compact .step-flat .step-figure img[src$=".png"] { max-height: 0.95in; }
+  main .print-compact .product-block .diagram img[src$=".png"] { max-height: 1.05in; }
+
+  /* app screenshots need more height than line drawings to stay readable */
+  main .print-compact .step-figure img[src*="reg-"] { max-height: 2.3in; filter: grayscale(1) brightness(0.85) contrast(1.6); }
+
+  /* four frames go two by two, or the drawings get too small */
+  .print-compact .step-grid:has(> figure:nth-child(4)) { flex-wrap: wrap; }
+  .print-compact .step-grid:has(> figure:nth-child(4)) > figure { flex-basis: calc(50% - 4px); }
+
+  /* clearances: table and drawing together, drawing large enough to read */
+  .print-compact h2#minimum-clearances { break-before: page; }
+  .print-compact .diagram img[src$="clearances.svg"] { width: 100%; max-height: 3.1in; object-fit: contain; object-position: center; }
+
+  /* rows of figures, including a side-by-side pair inside one */
+  .print-compact .step-figures > .step-row { flex: 2 1 0; gap: 8px; }
+  .print-compact .step-body .step-after { margin: 4px 0 0; }
+  main .print-compact .step-figures .step-figure img[src*="rail-0"] { max-height: 1in; }
+
+  /* parts: drawing beside its label, three across */
+  .print-compact h3 { font-size: 10.5pt; margin: 2px 0 0; }
+  .print-compact .kit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .print-compact .kit-card { flex-direction: row; align-items: center; border-color: #999; border-radius: 6px; break-inside: avoid; }
+  .print-compact .kit-img { flex: none; width: 0.7in; height: 0.55in; padding: 2px; border: 0; overflow: hidden; }
+  main .print-compact .kit-img img[src$=".png"] { max-width: 100%; max-height: 0.5in; margin: 0; filter: grayscale(1) brightness(1.03); }
+  .print-compact .kit-card figcaption { display: block; font-size: 8pt; line-height: 1.25; padding: 3px 5px; }
+  .print-compact .kit-name { margin-right: 3px; }
+  .print-compact .kit-use { display: block; }
+  .print-compact h3 + .kit-grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .print-compact :is(.kit-qty, .kit-use) { color: #000; font-size: inherit; }
+
+  .print-compact .doc-body table { font-size: inherit; margin: 0; }
+  .print-compact .doc-body :is(th, td) { padding: 2px 8px; border-bottom: 1px solid #999; }
+  .print-compact .doc-body th { background: none; border-bottom-color: #000; }
+  .print-compact :is(table, li) { break-inside: avoid; }
+  .print-compact h2#choose-your-mounting { break-before: page; }
+  .print-compact .warn { background: none; border: 1.5px solid #000; border-radius: 6px; gap: 8px; padding: 4px 8px; }
+  .print-compact .warn .ico { color: #000; width: 16px; height: 16px; }
+  .print-compact .warn p { margin: 0; font-size: inherit; }
+  .print-compact .video { border: 0; }
+  .print-compact .video-print { padding: 0; font-size: inherit; color: #000; }
+  .print-compact .video-print img { width: 0.65in; height: 0.65in; }
+}

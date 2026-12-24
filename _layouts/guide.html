@@ -3,7 +3,7 @@ layout: default
 ---
 {% assign guide_product = page.product | default: "restaurant" %}
 {% comment %}Until the Home setting (home_enabled) is on, the site is Restaurant only: no tag, no note, no Home content.{% endcomment %}
-<article class="doc" data-guide-product="{{ guide_product }}" data-url="{{ page.url }}" data-baseurl="{{ site.baseurl }}"{% if site.product_choice %} data-choice="on"{% endif %}{% if page.equivalent %} data-equivalent="{{ page.equivalent | relative_url }}"{% endif %} data-product="{% if guide_product == 'home' and site.home_enabled %}home{% else %}restaurant{% endif %}"{% if site.home_enabled %} data-home="on"{% endif %}>
+<article class="doc{% if page.print_layout == 'compact' %} print-compact{% endif %}{% if page.print_product_label %} print-labeled{% endif %}" data-guide-product="{{ guide_product }}" data-url="{{ page.url }}" data-baseurl="{{ site.baseurl }}"{% if site.product_choice %} data-choice="on"{% endif %}{% if page.equivalent %} data-equivalent="{{ page.equivalent | relative_url }}"{% endif %} data-product="{% if guide_product == 'home' and site.home_enabled %}home{% else %}restaurant{% endif %}"{% if site.home_enabled %} data-home="on"{% endif %}>
 {% if site.home_enabled %}<script src="{{ '/assets/product.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
 
   <a href="{{ site.baseurl }}/" class="crumb">

@@ -6,6 +6,7 @@ product: both
 stage: [install]
 install_order: {restaurant: 10, home: 10}
 order: 10
+print_layout: compact
 summary: Required clearances and safety guidelines for every install.
 version: "1.7"
 updated: "2026-12-01"

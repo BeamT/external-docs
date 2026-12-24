@@ -7,6 +7,7 @@ equivalent: /install-heaters/
 stage: [install]
 install_order: {home: 50}
 order: 40
+print_layout: compact
 summary: Install Duos onto the Rail.
 version: "1.0"
 updated: "2026-12-23"
@@ -43,7 +44,7 @@ You need:
 
 ## Open the Rail end
 
-{% include step.html number="1" title="Find the opening end" body="Work at the opening end of the Rail, opposite the cord-exit end. This is the end with the removable end cap (orange)." diagram="duo-01-open-end.png" %}
+{% include step.html number="1" title="Find the opening end" body="Work at the opening end of the Rail, opposite the cord-exit end. This is the end with the removable end cap (highlighted)." diagram="duo-01-open-end.png" %}
 
 {% include step.html number="2" title="Loosen the two end cap screws" body="Look up at the underside of the Rail. Two holes in the end cap reach the screws that hold it in. Loosen both screws with the 2 mm hex wrench. They are captive, so they stay in the end cap: don't try to take them out." diagram="duo-home-01-screws.png" %}
 
